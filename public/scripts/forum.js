@@ -39,24 +39,50 @@ async function submitPost(name, email, message) {
     }
 }
 
-// Example: Render highlighted posts
+// Render highlighted guestbook notes
 async function renderHighlightedPosts() {
     const container = document.getElementById('highlighted-posts');
-    container.innerHTML = '<p>Loading...</p>';
+    const countEl = document.getElementById('guestbookCount');
+    if (!container) return;
+
+    const loadingEl = document.createElement('p');
+    loadingEl.textContent = 'Loading...';
+    container.replaceChildren(loadingEl);
 
     const posts = await fetchHighlightedPosts();
 
+    if (countEl) {
+        countEl.textContent = posts.length === 0
+            ? 'No notes yet'
+            : `${posts.length} ${posts.length === 1 ? 'note' : 'notes'}`;
+    }
+
     if (posts.length === 0) {
-        container.innerHTML = '<p>No highlighted posts yet.</p>';
+        const emptyEl = document.createElement('p');
+        emptyEl.textContent = 'No highlighted notes yet. Be the first to sign!';
+        container.replaceChildren(emptyEl);
         return;
     }
 
-    container.innerHTML = posts.map(post => `
-        <div class="consoleWindow">
-            <p>${post.message}</p>
-            <h3>- ${post.name}, ${new Date(post.date).toLocaleString()}</h3>
-        </div>
-    `).join('<br>');
+    const fragment = document.createDocumentFragment();
+    posts.forEach(post => {
+        const card = document.createElement('div');
+        card.className = 'guestbookPost';
+
+        const messageEl = document.createElement('p');
+        messageEl.className = 'guestbookMessage';
+        messageEl.textContent = post.message || '';
+
+        const metaEl = document.createElement('span');
+        metaEl.className = 'guestbookAuthor';
+        const dateText = post.date ? new Date(post.date).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+        metaEl.textContent = `— ${post.name || 'Anonymous'}${dateText ? ` · ${dateText}` : ''}`;
+
+        card.append(messageEl, metaEl);
+        fragment.appendChild(card);
+    });
+
+    container.replaceChildren(fragment);
 }
 
 // Example: Handle form submission

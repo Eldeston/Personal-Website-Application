@@ -4,6 +4,8 @@
   "description": "",
   "main": "webapp.js",
   "scripts": {
+    "start": "node webapp.js",
+    "dev": "node --watch webapp.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -18,6 +20,7 @@
     "express": "^5.1.0",
     "mongodb": "^7.0.0",
     "octokit": "^5.0.5",
-    "sass": "^1.96.0"
+    "sass": "^1.96.0",
+    "vercel": "^64.0.2"
   }
 }

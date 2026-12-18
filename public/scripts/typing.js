@@ -1,43 +1,40 @@
 /* Dynamic typewriter animation, better than using the CSS method and works for all elements */
 
+const REDUCED_MOTION = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
 // Function for typing effect
 function startTyping(element) {
-    // Store text before clearing
-    const currText = element.textContent;
-    // Empty string
-    element.textContent = "";
-    // Record current iteration
+    if (REDUCED_MOTION) return;
+
+    const rawDelay = Number(element.dataset.typingDelay);
+    const rawSpeed = Number(element.dataset.typingSpeed);
+    const startDelay = Number.isFinite(rawDelay) && rawDelay >= 0 ? rawDelay : 500;
+    const charSpeed = Number.isFinite(rawSpeed) && rawSpeed > 0 ? rawSpeed : 62.5;
+
+    // Split by Unicode code points so multi-unit emojis don't render half-formed
+    const chars = Array.from(element.textContent);
+    element.textContent = '';
+
     let iterations = 0;
 
-    // Declare a recursive function
     function typing() {
-        // If conditions are met, exit function
-        if (iterations >= currText.length) return;
-        // Add the next character
-        element.textContent += currText[iterations];
-        // Iterate for the next character
+        if (iterations >= chars.length) return;
+        element.textContent += chars[iterations];
         iterations++;
-        // Call the function again after 62.5ms
-        setTimeout(typing, 62.5);
+        setTimeout(typing, charSpeed);
     }
 
-    // Call function after 500ms
-    setTimeout(typing, 500);
+    setTimeout(typing, startDelay);
 }
 
 // Create intersection observer
-// This is also faster than using onScroll
-// The onScroll fires the script multiple times while the observer can be fired once
+// Faster than onScroll and triggers once when half of the element enters view
 const observer = new IntersectionObserver(entries => {
     entries.forEach(entry => {
-        // Simply return when intersection has not been made
         if (!entry.isIntersecting) return;
-        // Call on function
         startTyping(entry.target);
-        // Stop observing once started
         observer.unobserve(entry.target);
     });
-    // This sets theshold to execute the function when 50% of the element is in view
 }, { threshold: 0.5 });
 
 // Observe all elements with the 'typing' class

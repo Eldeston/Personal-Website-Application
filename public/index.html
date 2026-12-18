@@ -39,82 +39,223 @@
         <main>
             <!-- Hero -->
             <section id="hero">
-                <img id="githubPfp" class="iconBig" src="assets/profilePicture.png" alt="Profile Picture">
+                <img id="githubPfp" class="iconBig" src="https://avatars.githubusercontent.com/u/59617287?v=4" alt="Profile Picture">
 
                 <div id="heroHeader">
-                    <h1><span class="typing">👋 Hello, I'm Eldeston</span><span class="cursorBlink">_</span></h1>
-                
-                    <a href="https://discord.gg/UE85W5ynCg"><img alt="Community" src="https://img.shields.io/discord/604061216779796492.svg?label=FlameRender%E2%84%A2%20Studios&amp;logo=discord&amp;logoColor=white&amp;logoWidth=16&amp;labelColor=7289DA&amp;style=for-the-badge"></a>
-                    <a href="https://www.youtube.com/channel/UCQCkkFh25ydxZwCqpBhJJlg"><img src="https://img.shields.io/youtube/channel/subscribers/UCQCkkFh25ydxZwCqpBhJJlg?color=FF0000&amp;logoWidth=16&amp;label=Eldeston&amp;logo=YouTube&amp;style=for-the-badge" alt="YouTube Channel Subscribers"></a>
-                    <img alt="Profile Viewcount" src="https://komarev.com/ghpvc/?username=Eldeston&amp;style=for-the-badge&amp;color=lightgrey">
+                    <h1><span class="waveHand" aria-hidden="true">👋</span> <span class="typing">Hello, I'm Eldeston</span><span class="cursorBlink">_</span></h1>
+                    <p class="heroSubtitle"><span class="typing" data-typing-delay="950" data-typing-speed="24">Frem (Eldeston) Patalinghug · Shader &amp; Software Developer · CS Student</span><span class="cursorBlink">_</span></p>
+
+                    <div class="heroBadges">
+                        <a href="https://discord.gg/UE85W5ynCg" target="_blank" rel="noopener noreferrer"><img alt="Community" src="https://img.shields.io/discord/604061216779796492.svg?label=FlameRender%E2%84%A2%20Studios&amp;logo=discord&amp;logoColor=white&amp;logoWidth=16&amp;labelColor=7289DA&amp;style=for-the-badge"></a>
+                        <img alt="Profile Viewcount" src="https://komarev.com/ghpvc/?username=Eldeston&amp;style=for-the-badge&amp;color=lightgrey">
+                    </div>
                 </div>
             </section>
 
             <!-- About Me -->
             <article id="about">
-                <h2><span class="typing">📗 About Me</span><span class="cursorBlink">_</span></h2>
-                <p>I'm a self-taught developer and founder of FlameRender© Studios, developing optimized and well‑documented software.</p>
-                <p>I mainly work on Minecraft‑related projects and software development, and I'm expanding into graphics programming.</p>
-                <p>The background you're seeing right now is a live flow field with <b><span id="particles">/ particles</span></b> running at <span id="fps">/ FPS~</span>.</p>
+                <div class="sectionHeader">
+                    <h2><span class="typing">📗 About Me</span><span class="cursorBlink">_</span></h2>
+                    <span class="statLabel">Ajman, UAE · Independent Developer</span>
+                </div>
 
-                <h2><span class="typing">🖥️ Github Stats</span><span class="cursorBlink">_</span></h2>
-                <div class="consoleWindow">
-                    <h2>👨‍🎓 Eldeston</h2>
-                    <!-- <h2><a href="https://github.com/Eldeston">👉 View Profile</a></h2> -->
-
-                    <div class="flexRowWrap">
-                        <div>
-                            <p id="userFollows">👥 Followers: loading...</p>
-                            <p id="userStars">⭐ Stars: loading...</p>
-                            <p id="userForks">🍴 Forks: loading...</p>
-                        </div>
-
-                        <div>
-                            <p id="userJoin">🗓️ Joined: loading...</p>
-                            <p id="userRepos">📦 Repositories: loading...</p>
-                            <p id="userGists">📄 Gists: loading...</p>
-                        </div>
+                <div class="aboutIntroGrid">
+                    <div class="consoleWindow aboutBioCard">
+                        <p>Hey, I'm Frem (Eldeston) Patalinghug—an independent graphics and software developer based in Ajman, UAE, and founder of FlameRender Studios™ since 2018.</p>
+                        <p>I've been building Super Duper Vanilla for over 6 years (25M+ downloads and counting!), focusing on GLSL shaders, rendering pipelines, performance optimization, and clean documentation—while expanding into full-stack web dev and software engineering.</p>
                     </div>
 
-                    <h2>🔢 Top 5 Languages</h2>
+                    <div class="consoleWindow canvasTelemetryCard">
+                        <div class="consoleHeader">
+                            <h3 class="consoleTitle">🎨 Live Flow Field</h3>
+                            <span class="statLabel">Click BG to enter zen mode</span>
+                        </div>
 
-                    <div class="flexRowWrap">
-                        <div>
+                        <div class="flowFieldBody">
+                            <p class="flowFieldDesc">The background you see is a live flow field ported from Canvas with a hand written 3D value noise generator to determing the velocity of the particles with the colors representing its direction over time.</p>
+
+                            <div class="flowFieldStats">
+                                <div class="statTile">
+                                    <span class="statLabel">✨ Particles</span>
+                                    <span class="statValue" id="particles">/ particles</span>
+                                </div>
+                                <div class="statTile">
+                                    <span class="statLabel">⚡ Frame Rate</span>
+                                    <span class="statValue" id="fps">/ FPS~</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="statsDashboard">
+                    <div class="consoleWindow">
+                        <div class="consoleHeader">
+                            <h3 class="consoleTitle">🖥️ GitHub · Eldeston</h3>
+                            <a class="consoleLink" href="https://github.com/Eldeston" target="_blank" rel="noopener noreferrer">github.com/Eldeston ↗</a>
+                        </div>
+
+                        <div class="statGrid githubGrid">
+                            <div class="statTile">
+                                <span class="statLabel">👥 Followers</span>
+                                <span class="statValue" id="userFollows">loading...</span>
+                            </div>
+                            <div class="statTile">
+                                <span class="statLabel">⭐ Stars</span>
+                                <span class="statValue" id="userStars">loading...</span>
+                            </div>
+                            <div class="statTile">
+                                <span class="statLabel">🍴 Forks</span>
+                                <span class="statValue" id="userForks">loading...</span>
+                            </div>
+                            <div class="statTile">
+                                <span class="statLabel">📦 Repositories</span>
+                                <span class="statValue" id="userRepos">loading...</span>
+                            </div>
+                            <div class="statTile">
+                                <span class="statLabel">📄 Gists</span>
+                                <span class="statValue" id="userGists">loading...</span>
+                            </div>
+                            <div class="statTile">
+                                <span class="statLabel">🗓️ Joined</span>
+                                <span class="statValue" id="userJoin">loading...</span>
+                            </div>
+                        </div>
+
+                        <h3 class="consoleSubTitle">🔢 Top 5 Languages</h3>
+
+                        <div id="percentageBar">
+                            <div id="languageBar1"></div>
+                            <div id="languageBar2"></div>
+                            <div id="languageBar3"></div>
+                            <div id="languageBar4"></div>
+                            <div id="languageBar5"></div>
+                            <div id="othersBar"></div>
+                        </div>
+
+                        <div class="langLegend">
                             <p id="language1">Loading...</p>
                             <p id="language2">Loading...</p>
                             <p id="language3">Loading...</p>
-                        </div>
-
-                        <div>
                             <p id="language4">Loading...</p>
                             <p id="language5">Loading...</p>
                             <p id="others">Loading...</p>
                         </div>
                     </div>
 
-                    <div id="percentageBar">
-                        <div id="languageBar1"></div>
-                        <div id="languageBar2"></div>
-                        <div id="languageBar3"></div>
-                        <div id="languageBar4"></div>
-                        <div id="languageBar5"></div>
-                        <div id="othersBar"></div>
+                    <div class="consoleWindow">
+                        <div class="consoleHeader">
+                            <h3 class="consoleTitle" id="discordGuildTitle">🌐 FlameRender™ Studios</h3>
+                            <a class="consoleLink" href="https://discord.gg/UE85W5ynCg" target="_blank" rel="noopener noreferrer">Join Server ↗</a>
+                        </div>
+
+                        <div class="discordStack">
+                            <div class="consoleSubPanel">
+                                <h4>Server Community</h4>
+                                <div class="statGrid compact">
+                                    <div class="statTile">
+                                        <span class="statLabel">👥 Members</span>
+                                        <span class="statValue" id="serverCount">loading...</span>
+                                    </div>
+                                    <div class="statTile">
+                                        <span class="statLabel">🟢 Online</span>
+                                        <span class="statValue" id="serverOnline">loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="consoleSubPanel">
+                                <h4>🤖 FlameBot</h4>
+                                <div class="statGrid compact">
+                                    <div class="statTile">
+                                        <span class="statLabel">⚙️ Status</span>
+                                        <span class="statValue" id="botStatus">loading...</span>
+                                    </div>
+                                    <div class="statTile">
+                                        <span class="statLabel">🗓️ Created</span>
+                                        <span class="statValue" id="botCreation">loading...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     </div>
                 </div>
 
-                <h2><span class="typing">🌐 Discord Stats</span><span class="cursorBlink">_</span></h2>
-                <div class="consoleWindow">
-                    <div class="flexRowWrap">
-                        <div>
-                            <h2>🏛️ FlameRender™ Studios</h2>
-                            <p id="serverCount">👥 Member Count: loading...</p>
-                            <p id="serverOnline">🟢 Online Count: loading...</p>
+                <div class="consoleWindow youtubeCard">
+                    <div class="consoleHeader">
+                        <h3 class="consoleTitle">▶️ YouTube · @eldeston</h3>
+                        <a class="consoleLink" href="https://www.youtube.com/@eldeston" target="_blank" rel="noopener noreferrer">Channel ↗</a>
+                    </div>
+
+                    <div class="statGrid youtubeStatsGrid">
+                        <div class="statTile">
+                            <span class="statLabel">🔔 Subscribers</span>
+                            <span class="statValue" id="ytSubscribers">loading...</span>
+                        </div>
+                        <div class="statTile">
+                            <span class="statLabel">👀 Total Views</span>
+                            <span class="statValue" id="ytViews">loading...</span>
+                        </div>
+                        <div class="statTile">
+                            <span class="statLabel">🎬 Videos</span>
+                            <span class="statValue" id="ytVideos">loading...</span>
+                        </div>
+                    </div>
+
+                    <div class="ytLatestRow">
+                        <span class="statLabel" id="ytSecondaryLabel">📺 Latest</span>
+                        <a id="ytLatestLink" class="ytLatestLink" href="https://www.youtube.com/@eldeston" target="_blank" rel="noopener noreferrer">Loading...</a>
+                    </div>
+                </div>
+            </article>
+
+            <!-- Background & Credentials -->
+            <article id="experience">
+                <div class="sectionHeader">
+                    <h2><span class="typing">☕ Professional Background</span><span class="cursorBlink">_</span></h2>
+                    <span class="statLabel">Education, Experience &amp; Certifications</span>
+                </div>
+
+                <div class="aboutJourneyGrid">
+                    <div class="consoleWindow journeyCard">
+                        <div class="consoleHeader">
+                            <h3 class="consoleTitle">🎓 Education &amp; Leadership</h3>
+                            <span class="statLabel">CS &amp; Creative Computing</span>
                         </div>
 
-                        <div>
-                            <h2>🤖 FlameBot</h2>
-                            <p id="botCreation">🗓️ Created: loading...</p>
-                            <p id="botStatus">⚙️ Status: loading...</p>
+                        <div class="timelineList">
+                            <div class="timelineItem">
+                                <div class="timelineRole">University for the Creative Arts (UCA)</div>
+                                <div class="timelineMeta">Computer Science · Sep 2026 – Present</div>
+                                <p class="timelineDesc">Expanding into computer science, research &amp; development, and software engineering.</p>
+                            </div>
+
+                            <div class="timelineItem">
+                                <div class="timelineRole">EduQual UK</div>
+                                <div class="timelineMeta">BSc Creative Computing · Sep 2024 – May 2026 (~78% Avg)</div>
+                                <p class="timelineDesc">Club President of "404 Found: Internet Cafe" Computing Club &amp; SMP Server Manager.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="consoleWindow journeyCard">
+                        <div class="consoleHeader">
+                            <h3 class="consoleTitle">💼 Experience &amp; Certs</h3>
+                            <span class="statLabel">8+ Years Active</span>
+                        </div>
+
+                        <div class="timelineList">
+                            <div class="timelineItem">
+                                <div class="timelineRole">Shader Developer · FlameRender Studios™</div>
+                                <div class="timelineMeta">Freelance, Remote · Jul 2018 – Present</div>
+                                <p class="timelineDesc">GLSL rendering pipelines, performance optimization, and technical documentation across 6+ years of active shader development.</p>
+                            </div>
+
+                            <div class="timelineItem">
+                                <div class="timelineRole">Certifications</div>
+                                <div class="timelineMeta">2024 – 2026</div>
+                                <p class="timelineDesc">Duolingo English Test (CEFR C1 · 135, Jul 2026) · Cisco Python Essentials 2 (Oct 2025) · Sololearn C# &amp; Python (2024–2025)</p>
+                            </div>
                         </div>
                     </div>
                 </div>
@@ -122,158 +263,481 @@
 
             <!-- Projects -->
             <article id="projects">
-                <h2><span class="typing">📦 Projects</span><span class="cursorBlink">_</span></h1>
-                    
-                <p>I developed Super Duper Vanilla shaders that runs on the Iris mod for Minecraft Java. I developed this project for 3 years. This project recently reached a milestone of 10 million downloads on CurseForge and 3.8 million downloads on Modrinth (at this time of writing).</p>
-                
-                <img class="imageFillWidth" src="assets/images/superDuperVanilla.png" alt="superDuperVanilla">
-                <img src="https://img.shields.io/curseforge/dt/534748?style=for-the-badge&logo=curseforge&logoColor=%23FFFFFF&label=CurseForge%20Downloads&color=%23FF9101" alt="CurseForge Badge">
-                <img src="https://img.shields.io/modrinth/dt/LMIZZNxZ?style=for-the-badge&logo=modrinth&logoColor=%23FFFFFF&label=Modrinth%20Downloads&color=%2300FF00" alt="Modrinth Badge">
+                <div class="sectionHeader">
+                    <h2><span class="typing">📦 Projects</span><span class="cursorBlink">_</span></h2>
+                    <span class="statLabel">Shaders, Tooling &amp; Full-Stack Apps</span>
+                </div>
 
-                <br>
+                <img class="imageFillWidth projectBanner" src="https://raw.githubusercontent.com/Eldeston/Super-Duper-Vanilla/master/shaders/textures/title.png" alt="Super Duper Vanilla Logo">
+
+                <div class="consoleWindow sdvStatsWindow">
+                    <div class="consoleHeader">
+                        <h3 class="consoleTitle">✨ Super Duper Vanilla — Minecraft Java</h3>
+                        <a class="consoleLink" href="https://github.com/Eldeston/Super-Duper-Vanilla" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                    </div>
+
+                    <p>A performance-optimized GLSL shader pack for Minecraft Java (Iris) conveying the style of the cancelled Super Duper Graphics Pack—actively developed for over 6 years with PBR/iPBR, volumetric lighting, and mod integrations like Distant Horizons, Voxy, Colorwheel, and Physics Mod. Currently at <span id="sdvCurseforgeDownloads">17.9M+</span> on CurseForge and <span id="sdvModrinthDownloads">8.7M+</span> on Modrinth.</p>
+
+                    <div class="sdvHeroMetric">
+                        <span class="sdvMetricLabel">🔥 Total Combined Downloads</span>
+                        <p id="sdvCombinedDownloads" class="bigMetric">26,622,466+</p>
+                        <span id="sdvCombinedExact" class="statSubtext">Fetching live CurseForge + Modrinth total...</span>
+                    </div>
+
+                    <div id="sdvSplitBar">
+                        <div id="sdvCurseforgeBar"></div>
+                        <div id="sdvModrinthBar"></div>
+                    </div>
+
+                    <div class="platformCtaGrid">
+                        <a class="consoleWindow platformCta curseforge" href="https://www.curseforge.com/minecraft/shaders/super-duper-vanilla-shaders" target="_blank" rel="noopener noreferrer">
+                            <div class="platformMeta">
+                                <img class="themedLogos platformIcon" src="assets/icons/platform/CurseForge.svg" alt="CurseForge Logo">
+                                <div>
+                                    <h3>CurseForge</h3>
+                                    <span class="statLabel" id="sdvCurseforgeBadgeCount">17,942,670 downloads</span>
+                                </div>
+                            </div>
+                            <span class="consoleLink">Download ↗</span>
+                        </a>
+
+                        <a class="consoleWindow platformCta modrinth" href="https://modrinth.com/shader/super-duper-vanilla" target="_blank" rel="noopener noreferrer">
+                            <div class="platformMeta">
+                                <img class="platformIcon" src="assets/icons/platform/Modrinth.svg" alt="Modrinth Logo">
+                                <div>
+                                    <h3>Modrinth</h3>
+                                    <span class="statLabel" id="sdvModrinthBadgeCount">8,679,796 downloads</span>
+                                </div>
+                            </div>
+                            <span class="consoleLink">Download ↗</span>
+                        </a>
+                    </div>
+
+                    <div class="statGrid sdvMetaGrid">
+                        <div class="statTile">
+                            <span class="statLabel">❤️ Followers</span>
+                            <span class="statValue" id="sdvModrinthFollowers">loading...</span>
+                        </div>
+                        <div class="statTile">
+                            <span class="statLabel">⭐ GitHub Stars</span>
+                            <span class="statValue" id="sdvGithubStars">loading...</span>
+                        </div>
+                        <div class="statTile">
+                            <span class="statLabel">🏷️ Latest Version</span>
+                            <span class="statValue" id="sdvLatestVersion">loading...</span>
+                        </div>
+                        <div class="statTile">
+                            <span class="statLabel">🗓️ Last Updated</span>
+                            <span class="statValue" id="sdvUpdated">loading...</span>
+                        </div>
+                    </div>
+                </div>
 
                 <div id="iFrameContainer">
-                    <iframe src="https://www.youtube.com/embed/7pNVfX_ywkM?si=a0mbEz1CB2BBPetB" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-                    <iframe src="https://www.youtube.com/embed/1gaI9rWunhA?si=T97gwQ4XUDT9vyEX" title="YouTube video player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <iframe src="https://www.youtube.com/embed/7pNVfX_ywkM?si=a0mbEz1CB2BBPetB" title="Super Duper Vanilla Showcase 1" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+                    <iframe src="https://www.youtube.com/embed/1gaI9rWunhA?si=T97gwQ4XUDT9vyEX" title="Super Duper Vanilla Showcase 2" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
 
-                <br>
+                <div class="consoleWindow galleryWindow">
+                    <div class="consoleHeader">
+                        <h3 class="consoleTitle">🖼️ Showcase Gallery</h3>
+                        <span id="galleryCaption" class="statLabel">1 / 3 · Shulker Shores — Nostalgia</span>
+                    </div>
 
-                <div id="carouselContainer">
-                    <img class="imageFillWidth" src="assets/images/nostalgia.png" alt="SuperDuperVanilla Img0">
-                    <img class="imageFillWidth" src="assets/images/theGrandFinale.png" alt="SuperDuperVanilla Img1">
-                    <img class="imageFillWidth" src="assets/images/warmth.png" alt="SuperDuperVanilla Img2">
+                    <div class="galleryStage">
+                        <button type="button" class="galleryNav prev" aria-label="Previous screenshot">‹</button>
+                        <img id="galleryActiveImg" src="assets/images/nostalgia.png" alt="Shulker Shores — Nostalgia" title="Click to expand">
+                        <button type="button" class="galleryNav next" aria-label="Next screenshot">›</button>
+                    </div>
+
+                    <div id="galleryThumbs" class="galleryThumbs">
+                        <button type="button" class="galleryThumb active" data-src="assets/images/nostalgia.png" data-caption="Shulker Shores — Nostalgia">
+                            <img src="assets/images/nostalgia.png" alt="Shulker Shores — Nostalgia">
+                        </button>
+                        <button type="button" class="galleryThumb" data-src="assets/images/theGrandFinale.png" data-caption="End Island — The Grand Finale">
+                            <img src="assets/images/theGrandFinale.png" alt="End Island — The Grand Finale">
+                        </button>
+                        <button type="button" class="galleryThumb" data-src="assets/images/warmth.png" data-caption="Crimson Forest — Warmth">
+                            <img src="assets/images/warmth.png" alt="Crimson Forest — Warmth">
+                        </button>
+                    </div>
                 </div>
 
-                <br>
+                <dialog id="galleryLightbox" class="galleryLightbox">
+                    <button type="button" id="lightboxClose" aria-label="Close gallery preview">×</button>
+                    <img id="lightboxImg" src="assets/images/nostalgia.png" alt="Expanded screenshot">
+                </dialog>
 
-                <p>I am also a developer of ESTN Shaders for Minecraft Bedrock and maintained it for 3 years but development has ceased since due to Mojang replacing the rendering engine with RenderDragon.</p>
+                <div class="projectDivider"></div>
 
-                <br>
+                <img class="imageFillWidth projectBanner" src="https://raw.githubusercontent.com/Eldeston/ESTN-Shaders/master/textures/ui/title.png" alt="ESTN Shaders Logo">
 
-                <img class="imageFillWidth" src="assets/images/estn.png" alt="ESTN">
+                <div class="consoleWindow estnCard">
+                    <div class="consoleHeader">
+                        <h3 class="consoleTitle">🌅 ESTN Shaders — Minecraft Bedrock</h3>
+                        <div class="consoleActions">
+                            <a class="consoleLink" href="https://github.com/Eldeston/ESTN-Shaders" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                            <a class="consoleLink" href="https://mcpedl.com/estn-shaders/" target="_blank" rel="noopener noreferrer">MCPEDL ↗</a>
+                        </div>
+                    </div>
 
-                <br>
+                    <p>I am also the developer of ESTN Shaders for Minecraft Bedrock and maintained it for 3 years, before development ceased due to Mojang replacing the rendering engine with RenderDragon.</p>
 
-                <p>This web application is also another project I have been working on as part of my college requirements and this is an upgraded iteration of my older Github website portfolio: <a href="eldeston.github.io">eldeston.github.io</a></p>
-                <p>This project along side many others are part of my curricular activities. I may have also dabbled on developing Unity games but that's a secret I'm yet to reveal soon™</p>
+                    <div class="statGrid">
+                        <div class="statTile">
+                            <span class="statLabel">🧩 Platform</span>
+                            <span class="statValue">Bedrock (HLSL)</span>
+                        </div>
+                        <div class="statTile">
+                            <span class="statLabel">⏱️ Maintenance</span>
+                            <span class="statValue">3 Years</span>
+                        </div>
+                        <div class="statTile">
+                            <span class="statLabel">📦 Status</span>
+                            <span class="statValue">Discontinued</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="otherProjectsGrid">
+                    <div class="consoleWindow">
+                        <div class="consoleHeader">
+                            <h3 class="consoleTitle">🌐 Eldeston's Portal</h3>
+                            <a class="consoleLink" href="https://eldeston.github.io" target="_blank" rel="noopener noreferrer">eldeston.github.io ↗</a>
+                        </div>
+
+                        <p>Jan 2025 – Present · Full-stack portfolio web application built with Node.js, Express, MongoDB, and Vercel—evolving from my older static GitHub portfolio (<a href="https://eldeston.github.io" target="_blank" rel="noopener noreferrer">eldeston.github.io</a>) with live GitHub, Discord, Modrinth, and CurseForge API integrations.</p>
+                    </div>
+
+                    <div class="consoleWindow">
+                        <div class="consoleHeader">
+                            <h3 class="consoleTitle">🧰 Shader Developer Toolkit &amp; More</h3>
+                            <a class="consoleLink" href="https://github.com/Eldeston/Shader-Developer-Toolkit" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+                        </div>
+
+                        <p>A zero-dependency Node.js CLI &amp; browser studio for validating, translating, and packaging Iris shaderpacks. Project is built with AI assistance to streamline my shader workflow—alongside college &amp; personal apps spanning PWAs, Android (Kotlin), Python, and a bit of Unity game dev I'm still keeping secret soon™.</p>
+                    </div>
+                </div>
             </article>
 
             <!-- Tools -->
             <article id="tools">
-                <h2><span class="typing">🛠️ Tools</span><span class="cursorBlink">_</span></h1>
-                <p>Here are some of the tools I use for my projects: DaVinci Resolve, Figma, Obsidian, and VSCode. I prefer to use professional and accessible programs to work at home.</p>
-                
-                <br>
+                <div class="sectionHeader">
+                    <h2><span class="typing">🛠️ Tools</span><span class="cursorBlink">_</span></h2>
+                    <span class="statLabel">Tools, Languages &amp; Stack</span>
+                </div>
 
-                <div class="griddy">
-                    <img class="iconMedium" src="assets/icons/DaVinci.png" alt="DaVinci">
-                    <img class="iconMedium" src="assets/icons/Figma.png" alt="Figma">
-                    <img class="iconMedium" src="assets/icons/Obsidian.png" alt="Obsidian">
-                    <img class="iconMedium" src="assets/icons/VSCode.png" alt="VSCode">
+                <div class="consoleWindow toolsWindow">
+                    <div class="consoleHeader">
+                        <h3 class="consoleTitle">🧰 Tools &amp; Workspace</h3>
+                        <span class="statLabel">Daily Drivers &amp; Debugging</span>
+                    </div>
+
+                    <p>Here are some of the tools I use for my projects: VS Code, Obsidian, Figma, DaVinci Resolve, Google Antigravity, and my graphics/dev stack. I prefer accessible, capable tools for building and documenting from home.</p>
+
+                    <div class="toolGrid">
+                        <div class="toolCard">
+                            <img src="assets/icons/VSCode.png" alt="VS Code">
+                            <div>
+                                <div class="toolName">VS Code</div>
+                                <div class="statLabel">Code &amp; Shaders</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img src="assets/icons/Obsidian.png" alt="Obsidian">
+                            <div>
+                                <div class="toolName">Obsidian</div>
+                                <div class="statLabel">Docs &amp; Knowledge</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img src="assets/icons/Figma.png" alt="Figma">
+                            <div>
+                                <div class="toolName">Figma</div>
+                                <div class="statLabel">UI &amp; Prototyping</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img src="assets/icons/DaVinci.png" alt="DaVinci Resolve">
+                            <div>
+                                <div class="toolName">DaVinci Resolve</div>
+                                <div class="statLabel">Trailers &amp; Video</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img src="assets/icons/Antigravity.png" alt="Antigravity">
+                            <div>
+                                <div class="toolName">Antigravity</div>
+                                <div class="statLabel">AI Assistant</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img class="themedLogos" src="assets/icons/socialMedia/Github Negative.svg" alt="GitHub">
+                            <div>
+                                <div class="toolName">GitHub</div>
+                                <div class="statLabel">Code Hosting &amp; CI</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img src="assets/icons/Git.svg" alt="Git">
+                            <div>
+                                <div class="toolName">Git</div>
+                                <div class="statLabel">Version Control</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img src="assets/icons/RenderDoc.svg" alt="RenderDoc">
+                            <div>
+                                <div class="toolName">RenderDoc</div>
+                                <div class="statLabel">Frame Debugging</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img src="assets/icons/NvidiaNsight.svg" alt="NVIDIA Nsight">
+                            <div>
+                                <div class="toolName">NVIDIA Nsight</div>
+                                <div class="statLabel">GPU Profiling</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img class="themedLogos" src="assets/icons/Vercel.svg" alt="Vercel">
+                            <div>
+                                <div class="toolName">Vercel</div>
+                                <div class="statLabel">Web Hosting</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="aiDisclaimer">
+                        <p><strong>AI Transparency:</strong> I use AI responsibly as an assistant for prototyping, debugging, and refactoring helper utilities (such as the Shader Developer Toolkit). Core graphics programming, shader math, and creative direction—especially Super Duper Vanilla—are my own work, and all AI-assisted code is reviewed and tested before publishing.</p>
+                    </div>
+                </div>
+
+                <div class="consoleWindow">
+                    <div class="consoleHeader">
+                        <h3 class="consoleTitle">💻 Languages &amp; Technologies</h3>
+                        <span class="statLabel">Graphics, Web &amp; Backend</span>
+                    </div>
+
+                    <h4 class="consoleSubTitle toolsSubFirst">Languages</h4>
+                    <div class="toolGrid">
+                        <div class="toolCard">
+                            <img src="assets/icons/tech/GLSL.svg" alt="GLSL">
+                            <div>
+                                <div class="toolName">GLSL</div>
+                                <div class="statLabel">Shaders &amp; Graphics</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img src="assets/icons/tech/JavaScript.svg" alt="JavaScript">
+                            <div>
+                                <div class="toolName">JavaScript</div>
+                                <div class="statLabel">Web &amp; Node.js</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img src="assets/icons/tech/Python.svg" alt="Python">
+                            <div>
+                                <div class="toolName">Python</div>
+                                <div class="statLabel">Scripting &amp; Tools</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img src="assets/icons/tech/CSharp.svg" alt="C#">
+                            <div>
+                                <div class="toolName">C#</div>
+                                <div class="statLabel">Apps &amp; Game Dev</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <h4 class="consoleSubTitle">Technologies</h4>
+                    <div class="toolGrid">
+                        <div class="toolCard">
+                            <img src="assets/icons/tech/OpenGL.svg" alt="OpenGL">
+                            <div>
+                                <div class="toolName">OpenGL</div>
+                                <div class="statLabel">Graphics API</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img src="assets/icons/tech/HTML5.svg" alt="HTML5">
+                            <div>
+                                <div class="toolName">HTML</div>
+                                <div class="statLabel">Semantic Markup</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img src="assets/icons/tech/CSS3.svg" alt="CSS3">
+                            <div>
+                                <div class="toolName">CSS</div>
+                                <div class="statLabel">Responsive Layout</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img src="assets/icons/tech/Sass.svg" alt="SASS">
+                            <div>
+                                <div class="toolName">SASS</div>
+                                <div class="statLabel">Modular Styles</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img src="assets/icons/tech/NodeJS.svg" alt="Node.js">
+                            <div>
+                                <div class="toolName">Node.js</div>
+                                <div class="statLabel">Backend Runtime</div>
+                            </div>
+                        </div>
+                        <div class="toolCard">
+                            <img src="assets/icons/tech/MongoDB.svg" alt="MongoDB">
+                            <div>
+                                <div class="toolName">MongoDB</div>
+                                <div class="statLabel">NoSQL Database</div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
             </article>
 
             <!-- FlameRender© Studios -->
             <article id="community">
-                <h2><span class="typing">🔥 FlameRender© Studios</span><span class="cursorBlink">_</span></h1>
-                <p>I founded FlameRender© Studios and maintained leadership since 2018. FlameRender© Studios© was first established under a different name, BlueFlame Group. Later, it has been renamed to FlameRender© Studios in 2020 during the birth of Super Duper Vanilla.</p>
-            
-                <br>
-                
-                <div class="iconDisplay">
-                    <img class="iconBig" src="assets/logo.svg" alt="FlameRender Studios Logo">
-                    <div class="iconDisplayHeader">
-                        <h1>FlameRender© Studios</h1>
-                        <h2>Founded since 2018</h2>
+                <div class="sectionHeader">
+                    <h2><span class="typing">🔥 FlameRender© Studios</span><span class="cursorBlink">_</span></h2>
+                    <span class="statLabel">Community &amp; Studio</span>
+                </div>
+
+                <div class="consoleWindow brandBanner">
+                    <div class="iconDisplay">
+                        <img class="iconBig" src="assets/logo.svg" alt="FlameRender Studios Logo">
+                        <div class="iconDisplayHeader">
+                            <h3 class="brandHeading">FlameRender© Studios</h3>
+                            <p class="brandSub">Founded since 2018 · Formerly BlueFlame Group</p>
+                        </div>
                     </div>
                 </div>
 
-                <br>
-                
-                <p>Come join the community and talk about my other developments!</p>
-                <p>Or follow me on Twitter or subscribe to my Youtube channel to get updated with my recent developments and contents</p>
-                <p>You can become a supporter by doing any of the above, or donate through paypal</p>
+                <div class="communityGrid">
+                    <div class="consoleWindow studioCard">
+                        <div>
+                            <div class="consoleHeader">
+                                <h3 class="consoleTitle">📖 Story &amp; Community</h3>
+                            </div>
 
-                <br>
-                    
-                <iframe src="https://discord.com/widget?id=604061216779796492&theme=dark" width="100%" height="360px" allowtransparency="true" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+                            <p>I founded FlameRender© Studios and maintained leadership since 2018. First established as BlueFlame Group, it was renamed to FlameRender© Studios in 2020 during the birth of Super Duper Vanilla.</p>
+                            <p>Come join the community and talk about my other developments! Follow me on Twitter/X or subscribe to my YouTube channel to stay updated with my recent developments and content—you can become a supporter by doing any of the above, or donate through PayPal.</p>
+                        </div>
+
+                        <div class="actionRow">
+                            <a class="consoleLink" href="https://discord.gg/UE85W5ynCg" target="_blank" rel="noopener noreferrer">Discord ↗</a>
+                            <a class="consoleLink" href="https://www.youtube.com/@eldeston" target="_blank" rel="noopener noreferrer">YouTube ↗</a>
+                            <a class="consoleLink" href="https://x.com/eldeston" target="_blank" rel="noopener noreferrer">X / Twitter ↗</a>
+                            <a class="consoleLink" href="https://www.paypal.com/donate?hosted_button_id=4XLQ4WE296JKW" target="_blank" rel="noopener noreferrer">PayPal ↗</a>
+                        </div>
+                    </div>
+
+                    <div class="consoleWindow discordEmbedCard">
+                        <iframe src="https://discord.com/widget?id=604061216779796492&amp;theme=dark" title="FlameRender Studios Discord Widget" allowtransparency="true" sandbox="allow-popups allow-popups-to-escape-sandbox allow-same-origin allow-scripts"></iframe>
+                    </div>
+                </div>
             </article>
 
             <!-- Support -->
             <article id="support">
-                <h2><span class="typing">❤️ Support</span><span class="cursorBlink">_</span></h1>
-                <p>Follow and support me on Modrinth and Curseforge to stay tuned to my blog posts, new project releases, and updates from FlameRender© Studios!</p>
-
-                <br>
-
-                <div class="iconDisplay">
-                    <img class="iconBig" src="assets/icons/platform/Modrinth.svg" alt="Modrinth Logo">
-                    <div class="iconDisplayHeader">
-                        <h1>Modrinth.com</h1>
-                        <h2>/user/Eldeston</h2>
-                    </div>
+                <div class="sectionHeader">
+                    <h2><span class="typing">❤️ Support</span><span class="cursorBlink">_</span></h2>
+                    <span class="statLabel">Follow &amp; Stay Tuned</span>
                 </div>
 
-                <div class="iconDisplay">
-                    <img class="iconBig themedLogos" src="assets/icons/platform/CurseForge.svg" alt="CurseForge Logo">
-                    <div class="iconDisplayHeader">
-                        <h1>CurseForge.com</h1>
-                        <h2>/members/eldeston</h2>
-                    </div>
+                <div class="consoleWindow">
+                    <p>Follow and support me on Modrinth and CurseForge to stay tuned to my blog posts, new project releases, and updates from FlameRender© Studios!</p>
+                </div>
+
+                <div class="platformBannerStack">
+                    <a class="consoleWindow platformBanner modrinth" href="https://modrinth.com/user/Eldeston" target="_blank" rel="noopener noreferrer">
+                        <div class="iconDisplay">
+                            <img class="iconBig platformIcon" src="assets/icons/platform/Modrinth.svg" alt="Modrinth Logo">
+                            <div class="iconDisplayHeader">
+                                <h3 class="brandHeading">Modrinth.com</h3>
+                                <p class="brandSub">/user/Eldeston · Visit ↗</p>
+                            </div>
+                        </div>
+                    </a>
+
+                    <a class="consoleWindow platformBanner curseforge" href="https://www.curseforge.com/members/eldeston/projects" target="_blank" rel="noopener noreferrer">
+                        <div class="iconDisplay">
+                            <img class="iconBig themedLogos platformIcon" src="assets/icons/platform/CurseForge.svg" alt="CurseForge Logo">
+                            <div class="iconDisplayHeader">
+                                <h3 class="brandHeading">CurseForge.com</h3>
+                                <p class="brandSub">/members/eldeston · Visit ↗</p>
+                            </div>
+                        </div>
+                    </a>
                 </div>
             </article>
 
-            <!-- Forum -->
+            <!-- Guestbook -->
             <article id="forum">
-                <h2><span class="typing">✏️ Leave a comment!</span><span class="cursorBlink">_</span></h1>
-                <p>Your post might get highlighted here!</p>
+                <div class="sectionHeader">
+                    <h2><span class="typing">📖 Guestbook</span><span class="cursorBlink">_</span></h2>
+                    <span class="statLabel">Drop a note</span>
+                </div>
 
-                <form onsubmit="handleFormSubmit(event)">
-                    <input class="consoleWindow" id="name" placeholder="Your name" required>
-                    <br>
-                    <input class="consoleWindow" id="email" placeholder="Email (optional)">
-                    <br>
-                    <textarea class="consoleWindow" id="message" placeholder="Your message" required></textarea>
-                    <br>
-                    <button type="submit">Send</button>
-                </form>
+                <div class="guestbookGrid">
+                    <div class="consoleWindow guestbookFormCard">
+                        <div class="consoleHeader">
+                            <h3 class="consoleTitle">✏️ Sign the Guestbook</h3>
+                            <span class="statLabel">You might get highlighted!</span>
+                        </div>
 
-                <h2><span class="typing">👨‍🏫 Forums</span><span class="cursorBlink">_</span></h1>
-                <p>Highlighted posts from other people!</p>
+                        <form class="guestbookForm" onsubmit="handleFormSubmit(event)">
+                            <input id="name" placeholder="Your name" required>
+                            <input id="email" placeholder="Email (optional)">
+                            <textarea id="message" placeholder="Leave a note..." required></textarea>
+                            <button type="submit">Send Message</button>
+                        </form>
+                    </div>
 
-                <div id="highlighted-posts"></div>
+                    <div class="consoleWindow guestbookFeedCard">
+                        <div class="consoleHeader">
+                            <h3 class="consoleTitle">💬 Highlighted Guests</h3>
+                            <span id="guestbookCount" class="statLabel">Loading...</span>
+                        </div>
+
+                        <div id="highlighted-posts" class="guestbookPosts"></div>
+                    </div>
+                </div>
             </article>
         </main>
 
         <!-- Footer -->
         <footer>
-            <section>
-                <div>
+            <section class="footerTop">
+                <div class="footerInfo">
                     <h2><span class="typing">📄 Information</span><span class="cursorBlink">_</span></h2>
-                    <p>fremfredric@gmail.com</p>
-                    <p>Site made by @eldeston</p>
+                    <p><a href="mailto:fremfredric@gmail.com">fremfredric@gmail.com</a></p>
+                    <p>Site made by <a href="https://github.com/Eldeston" target="_blank" rel="noopener noreferrer">@eldeston</a></p>
+                    <p>Ajman, United Arab Emirates</p>
                     <p>Project made for Responsive Web</p>
                 </div>
-    
-                <div>
+
+                <div class="footerContacts">
                     <h2><span class="typing">📞 Contacts</span><span class="cursorBlink">_</span></h2>
 
-                    <div class="griddy">
-                        <a href="https://www.youtube.com/@eldeston" target="_blank"><img class="iconSmall" src="assets/icons/socialMedia/YouTube.svg" alt="It's free real estate."></a>
-                        <a href="https://www.linkedin.com/in/frem-patalinghug-407ba5353" target="_blank"><img class="iconSmall" src="assets/icons/socialMedia/LinkedIn.svg" alt="It's free real estate."></a>
-                        <a href="https://x.com/eldeston" target="_blank"><img class="iconSmall themedLogos" src="assets/icons/socialMedia/X Negative.svg" alt="It's free real estate."></a>
-                        <a href="https://github.com/Eldeston" target="_blank"><img class="iconSmall themedLogos" src="assets/icons/socialMedia/Github Negative.svg" alt="It's free real estate."></a>
+                    <div class="consoleWindow footerIconsBox">
+                        <div class="footerIcons">
+                            <a href="https://www.youtube.com/@eldeston" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><img class="iconSmall" src="assets/icons/socialMedia/YouTube.svg" alt="YouTube"></a>
+                            <a href="https://www.linkedin.com/in/eldeston" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><img class="iconSmall" src="assets/icons/socialMedia/LinkedIn.svg" alt="LinkedIn"></a>
+                            <a href="https://x.com/eldeston" target="_blank" rel="noopener noreferrer" aria-label="X (Twitter)"><img class="iconSmall themedLogos" src="assets/icons/socialMedia/X Negative.svg" alt="X (Twitter)"></a>
+                            <a href="https://github.com/Eldeston" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><img class="iconSmall themedLogos" src="assets/icons/socialMedia/Github Negative.svg" alt="GitHub"></a>
+                        </div>
                     </div>
                 </div>
             </section>
 
-            <br>
+            <hr class="footerDivider">
 
-            <hr>
-
-            <section>
-                <p>2025 FlameRender© Studios</p>
+            <section class="footerBottom">
+                <p>&copy; <span id="copyrightYear">2026</span> FlameRender Studios™</p>
                 <p>All Rights Reserved</p>
             </section>
         </footer>
@@ -286,11 +750,15 @@
         <script src="scripts/forum.js"></script>
         <script src="scripts/main.js"></script>
 
-        <!-- Vercel Speed Insights -->
+        <!-- Vercel Speed Insights (production only) -->
         <script>
-            window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+            if (location.hostname !== 'localhost' && location.hostname !== '127.0.0.1') {
+                window.si = window.si || function () { (window.siq = window.siq || []).push(arguments); };
+                const siScript = document.createElement('script');
+                siScript.defer = true;
+                siScript.src = '/_vercel/speed-insights/script.js';
+                document.body.appendChild(siScript);
+            }
         </script>
-
-        <script defer src="/_vercel/speed-insights/script.js"></script>
     </body>
 </html>
