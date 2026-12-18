@@ -131,7 +131,17 @@ $paddingSmall: 0.5rem;
     100% { transform: rotate(0deg); }
 }
 
+// Re-usable hand wave on hover
+@keyframes waveHandHover {
+    0% { transform: rotate(0deg) scale(1); }
+    15% { transform: rotate(18deg) scale(1.2); }
+    30% { transform: rotate(-10deg) scale(1.2); }
+    45% { transform: rotate(16deg) scale(1.15); }
+    60% { transform: rotate(-6deg) scale(1.1); }
+    75% { transform: rotate(10deg) scale(1.05); }
+    100% { transform: rotate(0deg) scale(1); }
+}
+
 /* ---------------- IMPORTS GOES HERE ---------------- */
 
-// Google Fonts fallback
-@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap');
+// Fonts are preconnected and loaded via <link> in HTML <head> for faster FCP/LCP

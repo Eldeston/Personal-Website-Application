@@ -418,11 +418,14 @@ header, main, footer, #themeButton {
 .waveHand {
     display: inline-block;
     transform-origin: 70% 70%;
-    animation: waveHand 1.4s ease-in-out 0.45s 1 backwards;
-    transition: transform 0.25s ease;
+    cursor: default;
+
+    &.waveLoad {
+        animation: waveHand 1.4s ease-in-out 0.45s 1 backwards;
+    }
 
     &:hover {
-        transform: rotate(16deg) scale(125%);
+        animation: waveHandHover 1s ease-in-out 1;
     }
 }
 
@@ -630,15 +633,37 @@ header, main, footer, #themeButton {
     }
 }
 
-.flowFieldBody {
-    flex: 1;
+.canvasTelemetryCard {
     display: grid;
     grid-template-columns: 1fr;
-    align-items: center;
     gap: 0.75rem;
 
+    .consoleHeader {
+        margin-bottom: 0;
+    }
+
     @media (min-width: common.$breakpointMobile) {
-        grid-template-columns: minmax(0, 1fr) 142px;
+        grid-template-columns: minmax(0, 1fr) 152px;
+        grid-template-rows: auto 1fr;
+        column-gap: common.$paddingMedium;
+        row-gap: 0.75rem;
+
+        .consoleHeader {
+            grid-column: 1;
+            grid-row: 1;
+        }
+    }
+}
+
+.flowFieldBody {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+
+    @media (min-width: common.$breakpointMobile) {
+        grid-column: 1;
+        grid-row: 2;
     }
 }
 
@@ -662,9 +687,16 @@ header, main, footer, #themeButton {
     }
 
     @media (min-width: common.$breakpointMobile) {
+        grid-column: 2;
+        grid-row: 1 / -1;
         display: flex;
         flex-direction: column;
         justify-content: center;
+
+        .statTile {
+            flex: 1;
+            justify-content: center;
+        }
     }
 }
 
@@ -1327,6 +1359,7 @@ header, main, footer, #themeButton {
 // Shared Helpers & Icons
 .imageFillWidth {
     width: 100%;
+    height: auto;
 }
 
 .cursorBlink {
@@ -1361,11 +1394,19 @@ header, main, footer, #themeButton {
     }
 }
 
-.iconBig { width: clamp(100px, 20vw, 200px); }
-.iconMedium { width: clamp(75px, 10vw, 100px); }
+.iconBig {
+    width: clamp(100px, 20vw, 200px);
+    height: auto;
+}
+
+.iconMedium {
+    width: clamp(75px, 10vw, 100px);
+    height: auto;
+}
 
 .iconSmall {
     width: 50px;
+    height: auto;
     transition: transform 0.25s;
 
     &:hover {
@@ -1383,6 +1424,7 @@ header, main, footer, #themeButton {
     }
 
     .waveHand,
+    .waveHand:hover,
     .cursorBlink,
     .galleryStage #galleryActiveImg.gallerySwap,
     .galleryLightbox[open] {

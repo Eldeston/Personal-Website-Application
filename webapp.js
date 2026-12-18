@@ -29,6 +29,15 @@ const ADMIN_LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const ADMIN_LOGIN_MAX_ATTEMPTS = 5;
 const adminLoginAttempts = new Map();
 
+// Standard security headers across all responses
+app.use((request, result, next) => {
+    result.setHeader('X-Content-Type-Options', 'nosniff');
+    result.setHeader('X-Frame-Options', 'SAMEORIGIN');
+    result.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+    result.setHeader('Cross-Origin-Opener-Policy', 'same-origin-allow-popups');
+    next();
+});
+
 // Ensure admin routes and static admin HTML are never indexed or cached
 app.use(['/admin', '/admin.html', '/api/admin'], (request, result, next) => {
     setAdminNoIndexHeaders(result);

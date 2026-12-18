@@ -46,8 +46,7 @@ function initGallery() {
 
         if (hasInitialized) {
             activeImg.classList.remove('gallerySwap');
-            void activeImg.offsetWidth;
-            activeImg.classList.add('gallerySwap');
+            requestAnimationFrame(() => activeImg.classList.add('gallerySwap'));
         }
         hasInitialized = true;
 
@@ -148,6 +147,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
     initScrollReveal();
     initGallery();
+
+    const waveHand = document.querySelector('.waveHand.waveLoad');
+    if (waveHand) {
+        waveHand.addEventListener('animationend', () => waveHand.classList.remove('waveLoad'), { once: true });
+    }
 
     // Replace with dynamic username if needed
     fetchGithubStats('eldeston');

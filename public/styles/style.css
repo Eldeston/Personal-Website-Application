@@ -8,7 +8,6 @@ Layout, styling, and responsive
 */
 /* ---------------- USE ---------------- */
 /* ---------------- VARIABLES GOES HERE ---------------- */
-@import url("https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,100..800;1,100..800&display=swap");
 :root {
   color-scheme: dark;
   --filterBackground: none;
@@ -79,6 +78,29 @@ Layout, styling, and responsive
   }
   100% {
     transform: rotate(0deg);
+  }
+}
+@keyframes waveHandHover {
+  0% {
+    transform: rotate(0deg) scale(1);
+  }
+  15% {
+    transform: rotate(18deg) scale(1.2);
+  }
+  30% {
+    transform: rotate(-10deg) scale(1.2);
+  }
+  45% {
+    transform: rotate(16deg) scale(1.15);
+  }
+  60% {
+    transform: rotate(-6deg) scale(1.1);
+  }
+  75% {
+    transform: rotate(10deg) scale(1.05);
+  }
+  100% {
+    transform: rotate(0deg) scale(1);
   }
 }
 /* ---------------- IMPORTS GOES HERE ---------------- */
@@ -474,11 +496,13 @@ header.show, main.show, footer.show, #themeButton.show {
 .waveHand {
   display: inline-block;
   transform-origin: 70% 70%;
+  cursor: default;
+}
+.waveHand.waveLoad {
   animation: waveHand 1.4s ease-in-out 0.45s 1 backwards;
-  transition: transform 0.25s ease;
 }
 .waveHand:hover {
-  transform: rotate(16deg) scale(125%);
+  animation: waveHandHover 1s ease-in-out 1;
 }
 
 .heroSubtitle {
@@ -680,16 +704,38 @@ header.show, main.show, footer.show, #themeButton.show {
   margin: 0.4rem 0;
 }
 
-.flowFieldBody {
-  flex: 1;
+.canvasTelemetryCard {
   display: grid;
   grid-template-columns: 1fr;
-  align-items: center;
   gap: 0.75rem;
+}
+.canvasTelemetryCard .consoleHeader {
+  margin-bottom: 0;
+}
+@media (min-width: 540px) {
+  .canvasTelemetryCard {
+    grid-template-columns: minmax(0, 1fr) 152px;
+    grid-template-rows: auto 1fr;
+    -moz-column-gap: 1rem;
+         column-gap: 1rem;
+    row-gap: 0.75rem;
+  }
+  .canvasTelemetryCard .consoleHeader {
+    grid-column: 1;
+    grid-row: 1;
+  }
+}
+
+.flowFieldBody {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
 }
 @media (min-width: 540px) {
   .flowFieldBody {
-    grid-template-columns: minmax(0, 1fr) 142px;
+    grid-column: 1;
+    grid-row: 2;
   }
 }
 
@@ -712,8 +758,14 @@ header.show, main.show, footer.show, #themeButton.show {
 }
 @media (min-width: 540px) {
   .flowFieldStats {
+    grid-column: 2;
+    grid-row: 1/-1;
     display: flex;
     flex-direction: column;
+    justify-content: center;
+  }
+  .flowFieldStats .statTile {
+    flex: 1;
     justify-content: center;
   }
 }
@@ -1328,6 +1380,7 @@ header.show, main.show, footer.show, #themeButton.show {
 
 .imageFillWidth {
   width: 100%;
+  height: auto;
 }
 
 .cursorBlink {
@@ -1365,14 +1418,17 @@ header.show, main.show, footer.show, #themeButton.show {
 
 .iconBig {
   width: clamp(100px, 20vw, 200px);
+  height: auto;
 }
 
 .iconMedium {
   width: clamp(75px, 10vw, 100px);
+  height: auto;
 }
 
 .iconSmall {
   width: 50px;
+  height: auto;
   transition: transform 0.25s;
 }
 .iconSmall:hover {
@@ -1387,6 +1443,7 @@ header.show, main.show, footer.show, #themeButton.show {
     transition: none;
   }
   .waveHand,
+  .waveHand:hover,
   .cursorBlink,
   .galleryStage #galleryActiveImg.gallerySwap,
   .galleryLightbox[open] {
