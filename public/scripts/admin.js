@@ -149,11 +149,22 @@
         statusBadge.className = `statusBadge ${isHighlighted ? 'statusBadgeHighlighted' : 'statusBadgePending'}`;
         statusBadge.textContent = isHighlighted ? 'Highlighted' : 'Pending';
 
+        const likesCount = Number.isFinite(Number(post.likes)) && Number(post.likes) > 0
+            ? Math.floor(Number(post.likes))
+            : 0;
+
         const dateEl = document.createElement('span');
         dateEl.className = 'adminPostDate';
         dateEl.textContent = formatDate(post.date);
 
         metaRight.appendChild(statusBadge);
+        if (isHighlighted || likesCount > 0) {
+            const likesEl = document.createElement('span');
+            likesEl.className = 'adminPostDate';
+            likesEl.textContent = `♥ ${likesCount.toLocaleString()}`;
+            likesEl.title = `${likesCount} ${likesCount === 1 ? 'like' : 'likes'}`;
+            metaRight.appendChild(likesEl);
+        }
         metaRight.appendChild(dateEl);
 
         header.appendChild(authorBlock);

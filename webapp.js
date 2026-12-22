@@ -28,6 +28,9 @@ const ADMIN_SESSION_TTL_MS = 12 * 60 * 60 * 1000;
 const ADMIN_LOGIN_WINDOW_MS = 15 * 60 * 1000;
 const ADMIN_LOGIN_MAX_ATTEMPTS = 5;
 const adminLoginAttempts = new Map();
+const FORUM_LIKE_WINDOW_MS = 60 * 1000;
+const FORUM_LIKE_MAX_ACTIONS = 30;
+const forumLikeAttempts = new Map();
 
 // Standard security headers across all responses
 app.use((request, result, next) => {
@@ -1107,6 +1110,31 @@ app.delete('/api/admin/guestbook/:id', requireAdmin, async (request, result) => 
 
 /* ---------------- FORUM (MONGO DB) ---------------- */
 
+function checkForumLikeRateLimit(ip) {
+    const now = Date.now();
+    for (const [key, entry] of forumLikeAttempts.entries()) {
+        if (entry.resetAt <= now) {
+            forumLikeAttempts.delete(key);
+        }
+    }
+
+    const record = forumLikeAttempts.get(ip);
+    if (!record) {
+        forumLikeAttempts.set(ip, { count: 1, resetAt: now + FORUM_LIKE_WINDOW_MS });
+        return { allowed: true, retryAfterSeconds: 0 };
+    }
+
+    if (record.count >= FORUM_LIKE_MAX_ACTIONS && record.resetAt > now) {
+        return {
+            allowed: false,
+            retryAfterSeconds: Math.max(1, Math.ceil((record.resetAt - now) / 1000))
+        };
+    }
+
+    record.count += 1;
+    return { allowed: true, retryAfterSeconds: 0 };
+}
+
 app.get('/forum', async (request, result) => {
     const forumPosts = await getForumCollection();
     if (!forumPosts) {
@@ -1120,13 +1148,20 @@ app.get('/forum', async (request, result) => {
                     _id: 1,
                     name: 1,
                     message: 1,
-                    date: 1
+                    date: 1,
+                    likes: 1
                 }
             })
             .sort({ date: -1 })
             .toArray();
 
-        result.json(posts);
+        const normalizedPosts = posts.map((post) => ({
+            ...post,
+            likes: Number.isFinite(Number(post.likes)) && Number(post.likes) > 0 ? Math.floor(Number(post.likes)) : 0
+        }));
+
+        result.setHeader('Cache-Control', 'no-store');
+        result.json(normalizedPosts);
     } catch (error) {
         console.error('GET /forum error:', error.message);
         result.status(503).json({ error: 'Forum service unavailable.' });
@@ -1170,7 +1205,8 @@ app.post('/forum', async (request, result) => {
             email,
             message,
             date: new Date(),
-            isHighlighted: false
+            isHighlighted: false,
+            likes: 0
         });
 
         result.status(201).json({ insertedId: insertResult.insertedId });
@@ -1179,6 +1215,96 @@ app.post('/forum', async (request, result) => {
         result.status(503).json({ error: 'Forum service unavailable.' });
     }
 });
+
+async function handleForumLike(request, result) {
+    result.setHeader('Cache-Control', 'no-store');
+
+    const { id } = request.params;
+    if (!ObjectId.isValid(id)) {
+        return result.status(400).json({ error: 'Invalid guestbook entry ID.' });
+    }
+
+    const rawAction = request.body?.action;
+    const action = rawAction === undefined ? 'like' : rawAction;
+    if (action !== 'like' && action !== 'unlike') {
+        return result.status(400).json({ error: 'Action must be "like" or "unlike".' });
+    }
+
+    const forumPosts = await getForumCollection();
+    if (!forumPosts) {
+        return result.status(503).json({ error: 'Forum service unavailable.' });
+    }
+
+    const ip = getClientIp(request);
+    const limit = checkForumLikeRateLimit(ip);
+    if (!limit.allowed) {
+        result.setHeader('Retry-After', String(limit.retryAfterSeconds));
+        return result.status(429).json({
+            error: `Too many like actions. Try again in ${limit.retryAfterSeconds}s.`,
+            retryAfterSeconds: limit.retryAfterSeconds
+        });
+    }
+
+    try {
+        const objectId = new ObjectId(id);
+
+        if (action === 'like') {
+            const updated = await forumPosts.findOneAndUpdate(
+                { _id: objectId, isHighlighted: true },
+                { $inc: { likes: 1 } },
+                { returnDocument: 'after', projection: { _id: 1, likes: 1 } }
+            );
+
+            if (!updated) {
+                return result.status(404).json({ error: 'Highlighted guestbook entry not found.' });
+            }
+
+            return result.json({
+                ok: true,
+                id,
+                likes: Math.max(0, Number(updated.likes) || 0),
+                liked: true
+            });
+        }
+
+        const decremented = await forumPosts.findOneAndUpdate(
+            { _id: objectId, isHighlighted: true, likes: { $gt: 0 } },
+            { $inc: { likes: -1 } },
+            { returnDocument: 'after', projection: { _id: 1, likes: 1 } }
+        );
+
+        if (decremented) {
+            return result.json({
+                ok: true,
+                id,
+                likes: Math.max(0, Number(decremented.likes) || 0),
+                liked: false
+            });
+        }
+
+        const existing = await forumPosts.findOne(
+            { _id: objectId, isHighlighted: true },
+            { projection: { _id: 1, likes: 1 } }
+        );
+
+        if (!existing) {
+            return result.status(404).json({ error: 'Highlighted guestbook entry not found.' });
+        }
+
+        return result.json({
+            ok: true,
+            id,
+            likes: Math.max(0, Number(existing.likes) || 0),
+            liked: false
+        });
+    } catch (error) {
+        console.error('POST /api/forum/:id/like error:', error.message);
+        result.status(503).json({ error: 'Forum service unavailable.' });
+    }
+}
+
+app.post('/api/forum/:id/like', handleForumLike);
+app.post('/forum/:id/like', handleForumLike);
 
 /* ---------------- HEALTH CHECK ---------------- */
 

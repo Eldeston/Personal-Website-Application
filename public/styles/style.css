@@ -1373,9 +1373,70 @@ header.show, main.show, footer.show, #themeButton.show {
   line-height: 1.45;
 }
 
+.guestbookFooter {
+  margin-top: 0.15rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
+}
+
 .guestbookAuthor {
   font-size: 0.8rem;
   opacity: 0.75;
+}
+
+.guestbookLikeBtn {
+  padding: 0.25rem 0.65rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.8rem;
+  line-height: 1.2;
+  color: var(--colorForeground);
+  background-color: rgba(128, 128, 128, 0.1);
+  border: 1px solid rgba(128, 128, 128, 0.24);
+  border-radius: 999px;
+  box-shadow: none;
+  cursor: pointer;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
+}
+.guestbookLikeBtn:hover {
+  background-color: rgba(244, 63, 94, 0.14);
+  border-color: rgba(244, 63, 94, 0.45);
+  transform: translateY(-1px);
+}
+.guestbookLikeBtn:active {
+  transform: scale(0.96);
+  background-color: rgba(244, 63, 94, 0.22);
+  box-shadow: none;
+}
+.guestbookLikeBtn.liked {
+  color: #fb7185;
+  background-color: rgba(244, 63, 94, 0.16);
+  border-color: rgba(244, 63, 94, 0.5);
+}
+.guestbookLikeBtn.liked .guestbookLikeIcon {
+  transform: scale(1.1);
+}
+.guestbookLikeBtn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+.themeToggle .guestbookLikeBtn.liked {
+  color: #e11d48;
+}
+
+.guestbookLikeIcon {
+  font-size: 0.9rem;
+  line-height: 1;
+  transition: transform 0.18s ease;
+}
+
+.guestbookLikeCount {
+  font-variant-numeric: tabular-nums;
 }
 
 .imageFillWidth {
@@ -1446,7 +1507,10 @@ header.show, main.show, footer.show, #themeButton.show {
   .waveHand:hover,
   .cursorBlink,
   .galleryStage #galleryActiveImg.gallerySwap,
-  .galleryLightbox[open] {
+  .galleryLightbox[open],
+  .guestbookLikeBtn,
+  .guestbookLikeIcon {
     animation: none;
+    transition: none;
   }
 }/*# sourceMappingURL=style.css.map */
