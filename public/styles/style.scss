@@ -45,7 +45,7 @@ a { color: var(--colorHover); }
 iframe { border: none; }
 
 header, main, footer {
-    width: min(100%, common.$breakpointDesktop);
+    width: min(100%, var(--layoutMaxWidth));
     box-sizing: border-box;
 }
 
@@ -61,14 +61,14 @@ input, textarea {
 }
 
 button {
-    @include common.boxBorder(common.$paddingSmall common.$paddingMedium);
+    @include common.boxBorder(var(--paddingSmall) var(--paddingMedium));
 
     font-size: 1rem;
     font-family: 'JetBrains Mono';
     list-style: none;
     color: var(--colorForeground);
     background-color: var(--colorHover);
-    border-radius: common.$paddingMedium;
+    border-radius: var(--paddingMedium);
     box-shadow: common.bevelOut(0.5, 0.5), 0 0 4px rgb(0, 0, 0, 0.5);
     transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
 
@@ -84,7 +84,7 @@ button {
 }
 
 header {
-    @include common.boxBorder(common.$paddingMedium common.$paddingMedium);
+    @include common.boxBorder(var(--paddingMedium) var(--paddingMedium));
 
     z-index: 2;
     order: 99;
@@ -95,7 +95,7 @@ header {
     position: sticky;
     align-items: center;
     justify-content: center;
-    gap: common.$paddingMedium;
+    gap: var(--paddingMedium);
 
     .iconMedium {
         width: clamp(48px, 12vw, 68px);
@@ -112,13 +112,13 @@ header {
 
     nav {
         @include common.glassMaterial();
-        @include common.boxBorder(common.$paddingSmall);
-        @include common.flexRowWrap(common.$paddingSmall);
+        @include common.boxBorder(var(--paddingSmall));
+        @include common.flexRowWrap(var(--paddingSmall));
 
         align-items: center;
         justify-content: space-evenly;
 
-        border-radius: common.$paddingMedium;
+        border-radius: var(--paddingMedium);
         box-shadow: common.bevelOut(), 0 0 4px rgb(0, 0, 0, 0.5);
     }
 
@@ -150,7 +150,7 @@ header {
             }
 
             @media (min-width: common.$breakpointMobile) {
-                padding: 0.65rem common.$paddingMedium;
+                padding: 0.65rem var(--paddingMedium);
                 font-size: 1rem;
             }
         }
@@ -160,11 +160,11 @@ header {
         top: 0;
         order: 0;
         justify-content: space-between;
-        margin: 0 0 common.$paddingMedium 0;
+        margin: 0 0 var(--paddingMedium) 0;
     }
 
     @media (min-width: common.$breakpointDesktop) {
-        padding: common.$paddingMedium 0;
+        padding: var(--paddingMedium) 0;
     }
 }
 
@@ -172,12 +172,12 @@ main {
     z-index: 1;
     display: flex;
     flex-flow: column nowrap;
-    gap: common.$paddingBig;
+    gap: var(--paddingBig);
 
     section {
         @include common.flexRowWrap(1.5rem);
 
-        padding: 12.5vh common.$paddingMedium;
+        padding: 12.5vh var(--paddingMedium);
         box-sizing: border-box;
         align-items: center;
         justify-content: center;
@@ -196,13 +196,13 @@ main {
 
         @media (min-width: common.$breakpointTablet) {
             min-height: 50vh;
-            padding: common.$paddingBig common.$paddingMedium;
+            padding: var(--paddingBig) var(--paddingMedium);
         }
     }
 
     article {
         @include common.glassMaterial();
-        @include common.boxBorder(common.$paddingMedium);
+        @include common.boxBorder(var(--paddingMedium));
 
         box-shadow: common.bevelOutTB(), 0 0 4px rgb(0, 0, 0, 0.5);
 
@@ -221,7 +221,7 @@ main {
         }
 
         @media (min-width: common.$breakpointDesktop) {
-            border-radius: common.$paddingMedium;
+            border-radius: var(--paddingMedium);
             box-shadow: common.bevelOut(), 0 0 4px rgb(0, 0, 0, 0.5);
         }
     }
@@ -231,7 +231,7 @@ main {
             #percentageBar {
                 width: 100%;
                 height: 0.6rem;
-                margin: common.$paddingSmall 0 common.$paddingMedium 0;
+                margin: var(--paddingSmall) 0 var(--paddingMedium) 0;
                 display: flex;
                 overflow: hidden;
 
@@ -249,10 +249,10 @@ main {
 
     #projects {
         #iFrameContainer {
-            margin: common.$paddingMedium 0;
+            margin: var(--paddingMedium) 0;
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-            gap: common.$paddingMedium;
+            gap: var(--paddingMedium);
 
             iframe {
                 width: 100%;
@@ -265,7 +265,7 @@ main {
 
 footer {
     @include common.glassMaterial();
-    @include common.boxBorder(common.$paddingMedium, common.$paddingBig 0 0 0);
+    @include common.boxBorder(var(--paddingMedium), var(--paddingBig) 0 0 0);
 
     z-index: 1;
     box-shadow: common.bevelOutTB(), 0 0 4px rgb(0, 0, 0, 0.5);
@@ -326,7 +326,7 @@ footer {
         flex-flow: row wrap;
         justify-content: space-between;
         align-items: center;
-        gap: common.$paddingSmall;
+        gap: var(--paddingSmall);
 
         p {
             margin: 0;
@@ -334,7 +334,7 @@ footer {
     }
 
     @media (min-width: common.$breakpointDesktop) {
-        border-radius: common.$paddingMedium;
+        border-radius: var(--paddingMedium);
         box-shadow: common.bevelOut(), 0 0 4px rgb(0, 0, 0, 0.5);
     }
 }
@@ -385,7 +385,7 @@ header, main, footer, #themeButton {
     right: 0;
     z-index: 2;
     position: fixed;
-    margin: common.$paddingSmall;
+    margin: var(--paddingSmall);
 
     @media (min-width: common.$breakpointTablet) {
         bottom: 0;
@@ -395,7 +395,7 @@ header, main, footer, #themeButton {
 #sdvSplitBar {
     width: 100%;
     height: 0.6rem;
-    margin: 0 0 common.$paddingMedium 0;
+    margin: 0 0 var(--paddingMedium) 0;
     display: flex;
     overflow: hidden;
 
@@ -450,13 +450,13 @@ header, main, footer, #themeButton {
 
 // Section & Console Windows
 .sectionHeader {
-    margin-bottom: common.$paddingMedium;
+    margin-bottom: var(--paddingMedium);
     padding-bottom: 0.5rem;
     display: flex;
     flex-wrap: wrap;
     align-items: baseline;
     justify-content: space-between;
-    gap: 0.5rem common.$paddingMedium;
+    gap: 0.5rem var(--paddingMedium);
     border-bottom: 1px solid rgba(128, 128, 128, 0.25);
 
     h2 {
@@ -465,12 +465,12 @@ header, main, footer, #themeButton {
 }
 
 .consoleWindow {
-    @include common.boxBorder(common.$paddingMedium, 0);
+    @include common.boxBorder(var(--paddingMedium), 0);
 
     min-width: 0;
     display: flex;
     flex-flow: column;
-    border-radius: common.$paddingMedium;
+    border-radius: var(--paddingMedium);
     background-color: var(--colorConsole);
     box-shadow: common.bevelIn(), 0 0 4px rgb(0, 0, 0, 0.5) inset;
     transition: background-color 0.5s ease-in-out;
@@ -478,12 +478,12 @@ header, main, footer, #themeButton {
 
 .consoleHeader {
     padding-bottom: 0.75rem;
-    margin-bottom: common.$paddingMedium;
+    margin-bottom: var(--paddingMedium);
     display: flex;
     flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
-    gap: common.$paddingSmall;
+    gap: var(--paddingSmall);
     border-bottom: 1px solid rgba(128, 128, 128, 0.25);
 }
 
@@ -614,11 +614,11 @@ header, main, footer, #themeButton {
 
 // About & Telemetry Bento
 .aboutIntroGrid {
-    margin-bottom: common.$paddingMedium;
+    margin-bottom: var(--paddingMedium);
     display: grid;
     grid-template-columns: 1fr;
     align-items: stretch;
-    gap: common.$paddingMedium;
+    gap: var(--paddingMedium);
 
     @media (min-width: 820px) {
         grid-template-columns: 1.15fr 1fr;
@@ -645,7 +645,7 @@ header, main, footer, #themeButton {
     @media (min-width: common.$breakpointMobile) {
         grid-template-columns: minmax(0, 1fr) 152px;
         grid-template-rows: auto 1fr;
-        column-gap: common.$paddingMedium;
+        column-gap: var(--paddingMedium);
         row-gap: 0.75rem;
 
         .consoleHeader {
@@ -701,11 +701,11 @@ header, main, footer, #themeButton {
 }
 
 .statsDashboard {
-    margin-bottom: common.$paddingMedium;
+    margin-bottom: var(--paddingMedium);
     display: grid;
     grid-template-columns: 1fr;
     align-items: stretch;
-    gap: common.$paddingMedium;
+    gap: var(--paddingMedium);
 
     @media (min-width: 820px) {
         grid-template-columns: 1.4fr 1fr;
@@ -754,11 +754,11 @@ header, main, footer, #themeButton {
 
 // Background & Credentials
 .aboutJourneyGrid {
-    margin-bottom: common.$paddingMedium;
+    margin-bottom: var(--paddingMedium);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     align-items: stretch;
-    gap: common.$paddingMedium;
+    gap: var(--paddingMedium);
 }
 
 .timelineList {
@@ -804,7 +804,7 @@ header, main, footer, #themeButton {
 
 // Projects
 .platformCtaGrid {
-    margin: 0 0 common.$paddingMedium 0;
+    margin: 0 0 var(--paddingMedium) 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(260px, 100%), 1fr));
     gap: 0.85rem;
@@ -885,14 +885,14 @@ header, main, footer, #themeButton {
 }
 
 .estnCard {
-    margin-bottom: common.$paddingMedium;
+    margin-bottom: var(--paddingMedium);
 }
 
 .otherProjectsGrid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     align-items: stretch;
-    gap: common.$paddingMedium;
+    gap: var(--paddingMedium);
 }
 
 .sdvMetaGrid {
@@ -900,11 +900,11 @@ header, main, footer, #themeButton {
 }
 
 .sdvStatsWindow {
-    margin: common.$paddingSmall 0 common.$paddingMedium 0;
+    margin: var(--paddingSmall) 0 var(--paddingMedium) 0;
 }
 
 .sdvHeroMetric {
-    padding: 0.75rem 0.5rem common.$paddingMedium 0.5rem;
+    padding: 0.75rem 0.5rem var(--paddingMedium) 0.5rem;
     display: flex;
     flex-direction: column;
     align-items: center;
@@ -921,7 +921,7 @@ header, main, footer, #themeButton {
 
 // Gallery & Lightbox
 .galleryWindow {
-    margin: common.$paddingMedium 0;
+    margin: var(--paddingMedium) 0;
 }
 
 .galleryStage {
@@ -1073,7 +1073,7 @@ header, main, footer, #themeButton {
 
 // Tools & AI Transparency
 .toolsWindow {
-    margin-bottom: common.$paddingMedium;
+    margin-bottom: var(--paddingMedium);
 }
 
 .toolsSubFirst {
@@ -1149,11 +1149,11 @@ header, main, footer, #themeButton {
 
 // Community & Support
 .communityGrid {
-    margin-top: common.$paddingMedium;
+    margin-top: var(--paddingMedium);
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
     align-items: stretch;
-    gap: common.$paddingMedium;
+    gap: var(--paddingMedium);
 }
 
 .brandBanner {
@@ -1183,7 +1183,7 @@ header, main, footer, #themeButton {
     margin-top: 0.75rem;
     display: flex;
     flex-wrap: wrap;
-    gap: common.$paddingSmall;
+    gap: var(--paddingSmall);
 }
 
 .discordEmbedCard {
@@ -1198,10 +1198,10 @@ header, main, footer, #themeButton {
 }
 
 .platformBannerStack {
-    margin-top: common.$paddingMedium;
+    margin-top: var(--paddingMedium);
     display: flex;
     flex-direction: column;
-    gap: common.$paddingMedium;
+    gap: var(--paddingMedium);
 }
 
 .platformBanner {
@@ -1255,7 +1255,7 @@ header, main, footer, #themeButton {
 .platformMeta {
     display: flex;
     align-items: center;
-    gap: common.$paddingMedium;
+    gap: var(--paddingMedium);
 
     h3 {
         margin: 0 0 0.2rem 0;
@@ -1269,7 +1269,7 @@ header, main, footer, #themeButton {
     display: grid;
     grid-template-columns: 1fr;
     align-items: stretch;
-    gap: common.$paddingMedium;
+    gap: var(--paddingMedium);
 
     @media (min-width: 820px) {
         grid-template-columns: 1fr 1.35fr;
@@ -1440,7 +1440,7 @@ header, main, footer, #themeButton {
 }
 
 .iconDisplay {
-    @include common.flexRowWrap(common.$paddingMedium);
+    @include common.flexRowWrap(var(--paddingMedium));
 
     align-items: center;
     justify-content: center;
@@ -1457,7 +1457,7 @@ header, main, footer, #themeButton {
     }
 
     @media (min-width: common.$breakpointTablet) {
-        gap: common.$paddingBig;
+        gap: var(--paddingBig);
     }
 }
 
@@ -1479,6 +1479,108 @@ header, main, footer, #themeButton {
     &:hover {
         transform: scale(1.2);
     }
+}
+
+/* ---------------- DYNAMIC WINDOWS & FACTORY HOOKS ---------------- */
+
+.window {
+    --accent: var(--colorHover);
+    --progress: 0;
+    --colSpan: 1;
+
+    min-width: 0;
+    position: relative;
+    display: flex;
+    flex-flow: column;
+    grid-column: span var(--colSpan);
+    padding: var(--paddingMedium);
+    margin: 0;
+
+    border-radius: var(--paddingMedium);
+    background-color: var(--colorConsole);
+    box-shadow: common.bevelIn(), 0 0 4px rgb(0, 0, 0, 0.5) inset;
+    transition: background-color 0.5s ease-in-out, box-shadow 0.25s ease, opacity 0.25s ease;
+
+    &[data-span="2"]    { --colSpan: 2; }
+    &[data-span="full"] { grid-column: 1 / -1; }
+
+    &[data-variant="compact"] { padding: var(--paddingSmall) var(--paddingMedium); }
+    &[data-variant="media"]   { overflow: hidden; }
+
+    &[data-node="source"]    { --accent: #38bdf8; }
+    &[data-node="processor"] { --accent: #f59e0b; }
+    &[data-node="sink"]      { --accent: #22c55e; }
+
+    &[data-state="active"] {
+        box-shadow: common.bevelIn(), 0 0 12px color-mix(in srgb, var(--accent) 40%, transparent);
+    }
+
+    &[data-state="boosted"] {
+        box-shadow: common.bevelIn(), 0 0 18px color-mix(in srgb, var(--accent) 65%, transparent);
+    }
+
+    &[data-state="stalled"] {
+        opacity: 0.72;
+    }
+
+    .windowHeader {
+        padding-bottom: 0.75rem;
+        margin-bottom: var(--paddingMedium);
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: space-between;
+        gap: var(--paddingSmall);
+        border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+    }
+
+    .windowTitle {
+        margin: 0;
+        font-size: clamp(1.05rem, 2vw, 1.35rem);
+    }
+
+    .windowBody {
+        min-width: 0;
+        display: flex;
+        flex-flow: column;
+        gap: var(--paddingSmall);
+    }
+
+    .windowProgressTrack {
+        width: 100%;
+        height: 3px;
+        margin-top: var(--paddingSmall);
+        overflow: hidden;
+        border-radius: 999px;
+        background-color: rgba(128, 128, 128, 0.2);
+    }
+
+    .windowProgress {
+        width: calc(clamp(0, var(--progress), 1) * 100%);
+        height: 100%;
+        background-color: var(--accent);
+        transition: width 0.15s linear;
+    }
+
+    .windowPort {
+        position: absolute;
+        width: 8px;
+        height: 8px;
+        border-radius: 2px;
+        background-color: var(--accent);
+        opacity: 0.75;
+        pointer-events: none;
+
+        &[data-port="in"]  { left: -4px; top: 50%; transform: translateY(-50%); }
+        &[data-port="out"] { right: -4px; top: 50%; transform: translateY(-50%); }
+    }
+}
+
+.windowGrid {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+    gap: var(--paddingMedium);
 }
 
 /* ---------------- REDUCED MOTION ---------------- */

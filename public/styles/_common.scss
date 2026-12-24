@@ -1,18 +1,19 @@
 /* ---------------- VARIABLES GOES HERE ---------------- */
 
+// Compile-time flags & media breakpoints (CSS var() cannot be used inside @media)
 $debugMode: 'false';
 
 $breakpointMobile: 540px;
 $breakpointTablet: 720px;
 $breakpointDesktop: 1024px;
 
-$paddingBig: 2rem;
-$paddingMedium: 1rem;
-$paddingSmall: 0.5rem;
-
-// Dark theme defaults
+// Dark theme defaults & runtime design tokens
 :root {
     color-scheme: dark;
+    --layoutMaxWidth: #{$breakpointDesktop};
+    --paddingBig: 2rem;
+    --paddingMedium: 1rem;
+    --paddingSmall: 0.5rem;
     --filterBackground: none;
     --colorHover: rgb(0, 110, 255, 1);
     --colorActive: rgb(0, 55, 128, 1);

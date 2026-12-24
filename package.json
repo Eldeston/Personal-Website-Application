@@ -5,7 +5,9 @@
   "main": "webapp.js",
   "scripts": {
     "start": "node webapp.js",
-    "dev": "node --watch webapp.js",
+    "dev": "node --watch --watch-preserve-output --watch-path=webapp.js --watch-path=.env webapp.js",
+    "dev:vercel": "pnpm dlx vercel dev",
+    "check": "node --check webapp.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
@@ -14,13 +16,8 @@
   "type": "module",
   "dependencies": {
     "@octokit/rest": "^22.0.1",
-    "@vercel/speed-insights": "^1.3.1",
-    "discord.js": "^14.25.1",
     "dotenv": "^17.2.3",
     "express": "^5.1.0",
-    "mongodb": "^7.0.0",
-    "octokit": "^5.0.5",
-    "sass": "^1.96.0",
-    "vercel": "^64.0.2"
+    "mongodb": "^7.0.0"
   }
 }
