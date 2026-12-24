@@ -19,6 +19,52 @@ html, body {
     scroll-behavior: smooth;
 }
 
+// Match the guestbook's sleek 6px scrollbar globally; hide when idle
+* {
+    &::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+    }
+
+    &::-webkit-scrollbar-track {
+        background: transparent;
+        border-radius: var(--radiusPill);
+    }
+
+    &::-webkit-scrollbar-thumb {
+        background-color: var(--scrollbarThumbIdle);
+        border-radius: var(--radiusPill);
+        transition: background-color 0.25s ease;
+
+        &:hover {
+            background-color: var(--colorHover);
+        }
+    }
+
+    @supports (-moz-appearance: none) {
+        scrollbar-width: thin;
+        scrollbar-color: var(--scrollbarThumbIdle) transparent;
+    }
+}
+
+// Reveal scrollbar while actively scrolling, or while hovering nested scroll containers
+.isScrolling::-webkit-scrollbar-thumb,
+:not(html):not(body):hover::-webkit-scrollbar-thumb {
+    background-color: var(--scrollbarThumb);
+}
+
+.isScrolling::-webkit-scrollbar-thumb:hover,
+:not(html):not(body):hover::-webkit-scrollbar-thumb:hover {
+    background-color: var(--colorHover);
+}
+
+@supports (-moz-appearance: none) {
+    .isScrolling,
+    :not(html):not(body):hover {
+        scrollbar-color: var(--scrollbarThumb) transparent;
+    }
+}
+
 body {
     @include common.debugStyle();
 
@@ -1434,29 +1480,6 @@ header, main, footer, #themeButton {
     display: grid;
     grid-template-columns: 1fr;
     gap: 0.75rem;
-
-    &::-webkit-scrollbar {
-        width: 6px;
-    }
-
-    &::-webkit-scrollbar-track {
-        background: transparent;
-        border-radius: var(--radiusPill);
-    }
-
-    &::-webkit-scrollbar-thumb {
-        background-color: var(--scrollbarThumb);
-        border-radius: var(--radiusPill);
-
-        &:hover {
-            background-color: var(--colorHover);
-        }
-    }
-
-    @supports (-moz-appearance: none) {
-        scrollbar-width: thin;
-        scrollbar-color: var(--scrollbarThumb) transparent;
-    }
 }
 
 .guestbookPost {
