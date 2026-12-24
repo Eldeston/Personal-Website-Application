@@ -138,24 +138,6 @@ function initScrollReveal() {
     });
 }
 
-function initAutoHideScrollbars() {
-    const timers = new WeakMap();
-
-    document.addEventListener('scroll', event => {
-        const target = event.target === document ? document.documentElement : event.target;
-        if (!target || !target.classList) return;
-
-        target.classList.add('isScrolling');
-        const prevTimer = timers.get(target);
-        if (prevTimer) clearTimeout(prevTimer);
-
-        timers.set(target, setTimeout(() => {
-            target.classList.remove('isScrolling');
-            timers.delete(target);
-        }, 900));
-    }, { capture: true, passive: true });
-}
-
 // Call on page load
 document.addEventListener('DOMContentLoaded', () => {
     themeButton.classList.toggle("show");
@@ -164,7 +146,6 @@ document.addEventListener('DOMContentLoaded', () => {
     footer.classList.toggle("show");
 
     initScrollReveal();
-    initAutoHideScrollbars();
     initGallery();
 
     const waveHand = document.querySelector('.waveHand.waveLoad');

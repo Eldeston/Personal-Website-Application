@@ -25,19 +25,16 @@ $breakpointDesktop: 1024px;
     --colorSurface: rgba(128, 128, 128, 0.08);
     --colorBorderSubtle: rgba(128, 128, 128, 0.18);
     --colorBorder: rgba(128, 128, 128, 0.25);
-    --scrollbarThumbIdle: rgba(255, 255, 255, 0.08);
-    --scrollbarThumb: rgba(255, 255, 255, 0.24);
 }
 
 // Light theme overrides
-.themeToggle {
+.themeToggle,
+html:has(body.themeToggle) {
     color-scheme: light;
     --filterBackground: invert(1);
     --colorConsole: rgba(255, 255, 255, 0.5);
     --colorForeground: rgba(0, 0, 0, 1);
     --colorBackground: rgba(225, 225, 225, 0.125);
-    --scrollbarThumbIdle: rgba(0, 0, 0, 0.08);
-    --scrollbarThumb: rgba(0, 0, 0, 0.24);
 }
 
 /* ---------------- FUNCTIONS GOES HERE ---------------- */
