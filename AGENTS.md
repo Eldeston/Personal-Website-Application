@@ -2,10 +2,10 @@
 
 ## Styling & Sass Workflow
 - Never run CLI `sass` or manually edit `public/styles/style.css` or `public/styles/style.css.map`; an editor Sass extension manages compilation. Edit `public/styles/style.scss` and `public/styles/_common.scss` only, and note when `style.scss` needs saving in the editor to recompile.
-- Follow the `style.scss` conventions: 4-space indentation, `/* ---------------- SECTION ---------------- */` banners, selector order (`Semantic -> IDs -> Classes`), rule order (`Layout -> Styling -> Responsive`), and reuse tokens/mixins from `_common.scss`.
+- Follow the `style.scss` conventions: 4-space indentation, `/* ---------------- SECTION ---------------- */` banners, selector order (`Semantic -> Primitives -> IDs -> Classes -> Reduced Motion`), rule order (`Layout -> Styling -> Responsive`), and reuse tokens/mixins from `_common.scss` (`@keyframes` stay in `_common.scss`).
 - Keep base layout modifiers (e.g. `.youtubeCard`, `.toolsWindow`, `.footerIconsBox`) positioned or scoped so they are not shadowed by `.consoleWindow` (`margin: 0`).
-- Keep runtime design tokens (spacing, colors, layout widths like `--paddingMedium`, `--layoutMaxWidth`) as CSS custom properties in `:root` inside `public/styles/_common.scss`; reserve SCSS `$variables` for compile-time flags and `@media` breakpoints only.
-- For new dynamic windows, reuse `.window` / `.windowGrid` (`data-span`, `data-variant`, `data-node`, `data-state`, `--accent`, `--progress`) and `public/scripts/windows.js` (`PortalWindows`) instead of adding new per-window SCSS classes or IDs.
+- Keep runtime design tokens (spacing, colors, surfaces/borders, radii, layout widths like `--paddingMedium`, `--colorSurface`, `--radiusCard`, `--layoutMaxWidth`) as CSS custom properties in `:root` inside `public/styles/_common.scss`; reserve SCSS `$variables` for compile-time flags and `@media` breakpoints only.
+- Place generalized building blocks in `/* ---------------- PRIMITIVES ---------------- */` ahead of element/section-specific `IDS` and `CLASSES`. For new dynamic windows, layer `.window` / `.windowGrid` (`data-cols="tight|compact|wide"`, `data-span`, `data-variant`, `data-node`, `data-state`, `--accent`, `--progress`) with composable classes (`.surfaceCard`, `.liftOnHover`, `.stack`, `.cluster`) and `public/scripts/windows.js` (`PortalWindows`) instead of adding new per-window SCSS classes or IDs. Keep `[data-span="2"]` scoped to `>= 720px` so narrow viewports never overflow.
 
 ## HTML & Content Conventions
 - Use 4-space indentation across HTML files, including `<head>` and `<body>` inside `<html>`, with a blank line after `<!DOCTYPE html>` and `<!-- Section -->` comments.

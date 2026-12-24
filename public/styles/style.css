@@ -1,7 +1,7 @@
 /*
 
 The order of selectors follows:
-Semantic, IDs, and classes
+Semantic, Primitives, IDs, and Classes
 
 For rules, the order follows:
 Layout, styling, and responsive
@@ -14,12 +14,17 @@ Layout, styling, and responsive
   --paddingBig: 2rem;
   --paddingMedium: 1rem;
   --paddingSmall: 0.5rem;
+  --radiusCard: 0.65rem;
+  --radiusPill: 999px;
   --filterBackground: none;
   --colorHover: rgb(0, 110, 255, 1);
   --colorActive: rgb(0, 55, 128, 1);
   --colorConsole: rgba(0, 0, 0, 0.5);
   --colorForeground: rgba(255, 255, 255, 1);
   --colorBackground: rgba(30, 30, 30, 0.125);
+  --colorSurface: rgba(128, 128, 128, 0.08);
+  --colorBorderSubtle: rgba(128, 128, 128, 0.18);
+  --colorBorder: rgba(128, 128, 128, 0.25);
   --scrollbarThumb: rgba(255, 255, 255, 0.24);
 }
 
@@ -239,7 +244,7 @@ header a li, header ul li {
   border: none;
   list-style: none;
   font-size: 0.85rem;
-  border-radius: 0.65rem;
+  border-radius: var(--radiusCard);
   transition: background-color 0.2s ease, box-shadow 0.2s ease, transform 0.15s ease;
 }
 header a li:hover, header ul li:hover {
@@ -337,8 +342,8 @@ main #about .consoleWindow #percentageBar {
   margin: var(--paddingSmall) 0 var(--paddingMedium) 0;
   display: flex;
   overflow: hidden;
-  background-color: rgba(128, 128, 128, 0.25);
-  border-radius: 999px;
+  background-color: var(--colorBorder);
+  border-radius: var(--radiusPill);
 }
 main #about .consoleWindow #percentageBar div {
   width: 0;
@@ -354,7 +359,7 @@ main #projects #iFrameContainer {
 main #projects #iFrameContainer iframe {
   width: 100%;
   aspect-ratio: 16/9;
-  border-radius: 0.65rem;
+  border-radius: var(--radiusCard);
 }
 
 footer {
@@ -437,6 +442,135 @@ header.show, main.show, footer.show, #themeButton.show {
   pointer-events: auto;
 }
 
+/* ---------------- PRIMITIVES ---------------- */
+.window {
+  --accent: var(--colorHover);
+  --progress: 0;
+  --colSpan: 1;
+  position: relative;
+  grid-column: span var(--colSpan);
+  transition: background-color 0.5s ease-in-out, box-shadow 0.25s ease, opacity 0.25s ease;
+}
+@media (min-width: 720px) {
+  .window[data-span="2"] {
+    --colSpan: 2;
+  }
+}
+.window[data-span=full] {
+  grid-column: 1/-1;
+}
+.window[data-variant=compact] {
+  padding: var(--paddingSmall) var(--paddingMedium);
+}
+.window[data-variant=media] {
+  overflow: hidden;
+}
+.window[data-node=source] {
+  --accent: #38bdf8;
+}
+.window[data-node=processor] {
+  --accent: #f59e0b;
+}
+.window[data-node=sink] {
+  --accent: #22c55e;
+}
+.window[data-state=active] {
+  box-shadow: -1px 0 0 rgba(255, 255, 255, 0.125) inset, 1px 0 0 rgba(0, 0, 0, 0.125) inset, 0 -1px 0 rgba(255, 255, 255, 0.25) inset, 0 1px 0 rgba(0, 0, 0, 0.25) inset, 0 0 12px color-mix(in srgb, var(--accent) 40%, transparent);
+}
+.window[data-state=boosted] {
+  box-shadow: -1px 0 0 rgba(255, 255, 255, 0.125) inset, 1px 0 0 rgba(0, 0, 0, 0.125) inset, 0 -1px 0 rgba(255, 255, 255, 0.25) inset, 0 1px 0 rgba(0, 0, 0, 0.25) inset, 0 0 18px color-mix(in srgb, var(--accent) 65%, transparent);
+}
+.window[data-state=stalled] {
+  opacity: 0.72;
+}
+.window .windowBody {
+  min-width: 0;
+  display: flex;
+  flex-flow: column;
+  gap: var(--paddingSmall);
+}
+.window .windowProgressTrack {
+  width: 100%;
+  height: 3px;
+  margin-top: var(--paddingSmall);
+  overflow: hidden;
+  border-radius: var(--radiusPill);
+  background-color: rgba(128, 128, 128, 0.2);
+}
+.window .windowProgress {
+  width: calc(clamp(0, var(--progress), 1) * 100%);
+  height: 100%;
+  background-color: var(--accent);
+  transition: width 0.15s linear;
+}
+.window .windowPort {
+  position: absolute;
+  width: 8px;
+  height: 8px;
+  border-radius: 2px;
+  background-color: var(--accent);
+  opacity: 0.75;
+  pointer-events: none;
+}
+.window .windowPort[data-port=in] {
+  left: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+.window .windowPort[data-port=out] {
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+}
+
+.windowGrid {
+  --gridMin: 280px;
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(var(--gridMin), 100%), 1fr));
+  gap: var(--paddingMedium);
+}
+.windowGrid[data-cols=tight] {
+  --gridMin: 120px;
+}
+.windowGrid[data-cols=compact] {
+  --gridMin: 160px;
+}
+.windowGrid[data-cols=wide] {
+  --gridMin: 300px;
+}
+
+.surfaceCard {
+  min-width: 0;
+  padding: 0.85rem var(--paddingMedium);
+  border-radius: var(--radiusCard);
+  background-color: var(--colorSurface);
+  border: 1px solid var(--colorBorderSubtle);
+}
+
+.liftOnHover {
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+.liftOnHover:hover {
+  transform: translateY(-2px);
+  border-color: var(--colorHover);
+}
+
+.stack {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: var(--paddingSmall);
+}
+
+.cluster {
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--paddingSmall);
+}
+
 /* ---------------- IDS ---------------- */
 #fps {
   transition: color 0.5s ease-in-out;
@@ -479,8 +613,8 @@ header.show, main.show, footer.show, #themeButton.show {
   margin: 0 0 var(--paddingMedium) 0;
   display: flex;
   overflow: hidden;
-  background-color: rgba(128, 128, 128, 0.25);
-  border-radius: 999px;
+  background-color: var(--colorBorder);
+  border-radius: var(--radiusPill);
 }
 #sdvSplitBar div {
   width: 0;
@@ -537,13 +671,14 @@ header.show, main.show, footer.show, #themeButton.show {
   align-items: baseline;
   justify-content: space-between;
   gap: 0.5rem var(--paddingMedium);
-  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  border-bottom: 1px solid var(--colorBorder);
 }
 .sectionHeader h2 {
   margin: 0;
 }
 
-.consoleWindow {
+.consoleWindow,
+.window {
   padding: var(--paddingMedium);
   margin: 0;
   border: none;
@@ -556,7 +691,8 @@ header.show, main.show, footer.show, #themeButton.show {
   transition: background-color 0.5s ease-in-out;
 }
 
-.consoleHeader {
+.consoleHeader,
+.windowHeader {
   padding-bottom: 0.75rem;
   margin-bottom: var(--paddingMedium);
   display: flex;
@@ -564,10 +700,11 @@ header.show, main.show, footer.show, #themeButton.show {
   align-items: center;
   justify-content: space-between;
   gap: var(--paddingSmall);
-  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
+  border-bottom: 1px solid var(--colorBorder);
 }
 
-.consoleTitle {
+.consoleTitle,
+.windowTitle {
   margin: 0;
   font-size: clamp(1.05rem, 2vw, 1.35rem);
 }
@@ -620,7 +757,7 @@ header.show, main.show, footer.show, #themeButton.show {
   gap: 0.75rem;
 }
 .statGrid.compact {
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(120px, 100%), 1fr));
 }
 @media (min-width: 600px) {
   .statGrid.githubGrid {
@@ -634,9 +771,9 @@ header.show, main.show, footer.show, #themeButton.show {
   display: flex;
   flex-direction: column;
   gap: 0.3rem;
-  border-radius: 0.65rem;
-  background-color: rgba(128, 128, 128, 0.08);
-  border: 1px solid rgba(128, 128, 128, 0.18);
+  border-radius: var(--radiusCard);
+  background-color: var(--colorSurface);
+  border: 1px solid var(--colorBorderSubtle);
   transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
 }
 .statTile:hover {
@@ -808,9 +945,9 @@ header.show, main.show, footer.show, #themeButton.show {
   align-items: center;
   justify-content: space-between;
   gap: 0.65rem;
-  border-radius: 0.65rem;
-  background-color: rgba(128, 128, 128, 0.08);
-  border: 1px solid rgba(128, 128, 128, 0.18);
+  border-radius: var(--radiusCard);
+  background-color: var(--colorSurface);
+  border: 1px solid var(--colorBorderSubtle);
 }
 
 .ytLatestLink {
@@ -845,9 +982,9 @@ header.show, main.show, footer.show, #themeButton.show {
   display: flex;
   flex-direction: column;
   gap: 0.2rem;
-  border-radius: 0.65rem;
-  background-color: rgba(128, 128, 128, 0.08);
-  border: 1px solid rgba(128, 128, 128, 0.18);
+  border-radius: var(--radiusCard);
+  background-color: var(--colorSurface);
+  border: 1px solid var(--colorBorderSubtle);
   transition: border-color 0.2s ease, transform 0.2s ease, background-color 0.2s ease;
 }
 .timelineItem:hover {
@@ -936,7 +1073,7 @@ header.show, main.show, footer.show, #themeButton.show {
 
 .projectDivider {
   margin: 1.75rem 0 1rem 0;
-  border-top: 1px solid rgba(128, 128, 128, 0.25);
+  border-top: 1px solid var(--colorBorder);
 }
 
 .projectBanner {
@@ -987,7 +1124,7 @@ header.show, main.show, footer.show, #themeButton.show {
 .galleryStage {
   position: relative;
   overflow: hidden;
-  border-radius: 0.65rem;
+  border-radius: var(--radiusCard);
   border: 1px solid rgba(128, 128, 128, 0.2);
 }
 .galleryStage #galleryActiveImg {
@@ -1016,7 +1153,7 @@ header.show, main.show, footer.show, #themeButton.show {
   color: #fff;
   background-color: rgba(0, 0, 0, 0.55);
   border: 1px solid rgba(255, 255, 255, 0.25);
-  border-radius: 999px;
+  border-radius: var(--radiusPill);
   box-shadow: none;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.2s ease;
@@ -1038,7 +1175,7 @@ header.show, main.show, footer.show, #themeButton.show {
 .galleryThumbs {
   margin-top: 0.75rem;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(110px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(110px, 100%), 1fr));
   gap: 0.65rem;
 }
 
@@ -1111,7 +1248,7 @@ header.show, main.show, footer.show, #themeButton.show {
   color: #fff;
   background-color: rgba(20, 20, 20, 0.9);
   border: 1px solid rgba(255, 255, 255, 0.3);
-  border-radius: 999px;
+  border-radius: var(--radiusPill);
   box-shadow: none;
   cursor: pointer;
   transition: background-color 0.2s ease, transform 0.15s ease;
@@ -1141,9 +1278,9 @@ header.show, main.show, footer.show, #themeButton.show {
   display: flex;
   align-items: center;
   gap: 0.85rem;
-  border-radius: 0.65rem;
-  background-color: rgba(128, 128, 128, 0.08);
-  border: 1px solid rgba(128, 128, 128, 0.18);
+  border-radius: var(--radiusCard);
+  background-color: var(--colorSurface);
+  border: 1px solid var(--colorBorderSubtle);
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 .toolCard img {
@@ -1182,8 +1319,8 @@ header.show, main.show, footer.show, #themeButton.show {
   padding: 0.8rem 1rem;
   font-size: 0.84rem;
   line-height: 1.5;
-  border-radius: 0.65rem;
-  background-color: rgba(128, 128, 128, 0.08);
+  border-radius: var(--radiusCard);
+  background-color: var(--colorSurface);
   border-left: 4px solid var(--colorHover);
   opacity: 0.9;
 }
@@ -1236,7 +1373,7 @@ header.show, main.show, footer.show, #themeButton.show {
   width: 100%;
   height: 100%;
   min-height: 320px;
-  border-radius: 0.65rem;
+  border-radius: var(--radiusCard);
 }
 
 .platformBannerStack {
@@ -1317,8 +1454,8 @@ header.show, main.show, footer.show, #themeButton.show {
 }
 .guestbookForm input, .guestbookForm textarea {
   padding: 0.75rem 0.9rem;
-  border-radius: 0.65rem;
-  background-color: rgba(128, 128, 128, 0.08);
+  border-radius: var(--radiusCard);
+  background-color: var(--colorSurface);
   border: 1px solid rgba(128, 128, 128, 0.22);
   box-shadow: none;
 }
@@ -1344,11 +1481,11 @@ header.show, main.show, footer.show, #themeButton.show {
 }
 .guestbookPosts::-webkit-scrollbar-track {
   background: transparent;
-  border-radius: 999px;
+  border-radius: var(--radiusPill);
 }
 .guestbookPosts::-webkit-scrollbar-thumb {
   background-color: var(--scrollbarThumb);
-  border-radius: 999px;
+  border-radius: var(--radiusPill);
 }
 .guestbookPosts::-webkit-scrollbar-thumb:hover {
   background-color: var(--colorHover);
@@ -1366,9 +1503,9 @@ header.show, main.show, footer.show, #themeButton.show {
   display: flex;
   flex-direction: column;
   gap: 0.45rem;
-  border-radius: 0.65rem;
-  background-color: rgba(128, 128, 128, 0.08);
-  border: 1px solid rgba(128, 128, 128, 0.18);
+  border-radius: var(--radiusCard);
+  background-color: var(--colorSurface);
+  border: 1px solid var(--colorBorderSubtle);
 }
 
 .guestbookMessage {
@@ -1401,7 +1538,7 @@ header.show, main.show, footer.show, #themeButton.show {
   color: var(--colorForeground);
   background-color: rgba(128, 128, 128, 0.1);
   border: 1px solid rgba(128, 128, 128, 0.24);
-  border-radius: 999px;
+  border-radius: var(--radiusPill);
   box-shadow: none;
   cursor: pointer;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease, transform 0.15s ease;
@@ -1498,114 +1635,6 @@ header.show, main.show, footer.show, #themeButton.show {
 }
 .iconSmall:hover {
   transform: scale(1.2);
-}
-
-/* ---------------- DYNAMIC WINDOWS & FACTORY HOOKS ---------------- */
-.window {
-  --accent: var(--colorHover);
-  --progress: 0;
-  --colSpan: 1;
-  min-width: 0;
-  position: relative;
-  display: flex;
-  flex-flow: column;
-  grid-column: span var(--colSpan);
-  padding: var(--paddingMedium);
-  margin: 0;
-  border-radius: var(--paddingMedium);
-  background-color: var(--colorConsole);
-  box-shadow: -1px 0 0 rgba(255, 255, 255, 0.125) inset, 1px 0 0 rgba(0, 0, 0, 0.125) inset, 0 -1px 0 rgba(255, 255, 255, 0.25) inset, 0 1px 0 rgba(0, 0, 0, 0.25) inset, 0 0 4px rgba(0, 0, 0, 0.5) inset;
-  transition: background-color 0.5s ease-in-out, box-shadow 0.25s ease, opacity 0.25s ease;
-}
-.window[data-span="2"] {
-  --colSpan: 2;
-}
-.window[data-span=full] {
-  grid-column: 1/-1;
-}
-.window[data-variant=compact] {
-  padding: var(--paddingSmall) var(--paddingMedium);
-}
-.window[data-variant=media] {
-  overflow: hidden;
-}
-.window[data-node=source] {
-  --accent: #38bdf8;
-}
-.window[data-node=processor] {
-  --accent: #f59e0b;
-}
-.window[data-node=sink] {
-  --accent: #22c55e;
-}
-.window[data-state=active] {
-  box-shadow: -1px 0 0 rgba(255, 255, 255, 0.125) inset, 1px 0 0 rgba(0, 0, 0, 0.125) inset, 0 -1px 0 rgba(255, 255, 255, 0.25) inset, 0 1px 0 rgba(0, 0, 0, 0.25) inset, 0 0 12px color-mix(in srgb, var(--accent) 40%, transparent);
-}
-.window[data-state=boosted] {
-  box-shadow: -1px 0 0 rgba(255, 255, 255, 0.125) inset, 1px 0 0 rgba(0, 0, 0, 0.125) inset, 0 -1px 0 rgba(255, 255, 255, 0.25) inset, 0 1px 0 rgba(0, 0, 0, 0.25) inset, 0 0 18px color-mix(in srgb, var(--accent) 65%, transparent);
-}
-.window[data-state=stalled] {
-  opacity: 0.72;
-}
-.window .windowHeader {
-  padding-bottom: 0.75rem;
-  margin-bottom: var(--paddingMedium);
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: var(--paddingSmall);
-  border-bottom: 1px solid rgba(128, 128, 128, 0.25);
-}
-.window .windowTitle {
-  margin: 0;
-  font-size: clamp(1.05rem, 2vw, 1.35rem);
-}
-.window .windowBody {
-  min-width: 0;
-  display: flex;
-  flex-flow: column;
-  gap: var(--paddingSmall);
-}
-.window .windowProgressTrack {
-  width: 100%;
-  height: 3px;
-  margin-top: var(--paddingSmall);
-  overflow: hidden;
-  border-radius: 999px;
-  background-color: rgba(128, 128, 128, 0.2);
-}
-.window .windowProgress {
-  width: calc(clamp(0, var(--progress), 1) * 100%);
-  height: 100%;
-  background-color: var(--accent);
-  transition: width 0.15s linear;
-}
-.window .windowPort {
-  position: absolute;
-  width: 8px;
-  height: 8px;
-  border-radius: 2px;
-  background-color: var(--accent);
-  opacity: 0.75;
-  pointer-events: none;
-}
-.window .windowPort[data-port=in] {
-  left: -4px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-.window .windowPort[data-port=out] {
-  right: -4px;
-  top: 50%;
-  transform: translateY(-50%);
-}
-
-.windowGrid {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
-  gap: var(--paddingMedium);
 }
 
 /* ---------------- REDUCED MOTION ---------------- */

@@ -14,12 +14,17 @@ $breakpointDesktop: 1024px;
     --paddingBig: 2rem;
     --paddingMedium: 1rem;
     --paddingSmall: 0.5rem;
+    --radiusCard: 0.65rem;
+    --radiusPill: 999px;
     --filterBackground: none;
     --colorHover: rgb(0, 110, 255, 1);
     --colorActive: rgb(0, 55, 128, 1);
     --colorConsole: rgba(0, 0, 0, 0.5);
     --colorForeground: rgba(255, 255, 255, 1);
     --colorBackground: rgba(30, 30, 30, 0.125);
+    --colorSurface: rgba(128, 128, 128, 0.08);
+    --colorBorderSubtle: rgba(128, 128, 128, 0.18);
+    --colorBorder: rgba(128, 128, 128, 0.25);
     --scrollbarThumb: rgba(255, 255, 255, 0.24);
 }
 
