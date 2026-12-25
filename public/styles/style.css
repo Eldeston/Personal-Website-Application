@@ -112,6 +112,14 @@ html:has(body.themeToggle) {
   }
 }
 /* ---------------- IMPORTS GOES HERE ---------------- */
+/* ---------------- FONTS ---------------- */
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/jetBrainsMonoRegular.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
 /* ---------------- SEMANTIC ---------------- */
 html, body {
   margin: 0;
